@@ -1,0 +1,634 @@
+2026-01-06 11:51:04 | INFO | root | Logging initialized
+2026-01-06 11:51:04 | INFO | root | ==============================================
+2026-01-06 11:51:04 | INFO | root | Starting experiment: Latent Compression Study
+2026-01-06 11:51:04 | INFO | root | ==============================================
+2026-01-06 11:51:04 | INFO | root | Configuration: Config(data_dir='./data', out_dir='./outputs', batch_size=256, num_workers=2, ae_epochs=12, ae_lr=0.001, ae_weight_decay=1e-05, clf_epochs=12, clf_lr=0.0003, clf_weight_decay=0.0001, latent_dims=(4, 8, 16, 32, 64, 128, 256, 512), seed=42, save_recon_grids=True, recon_grid_n=32)
+2026-01-06 11:51:04 | INFO | root | Using device: mps
+2026-01-06 11:51:04 | INFO | root | Output directory: ./outputs
+2026-01-06 11:51:04 | INFO | root | Loading Fashion-MNIST dataset
+2026-01-06 11:51:04 | INFO | root | Data loaded | train batches=235 | test batches=40 | batch_size=256
+2026-01-06 11:51:04 | INFO | root | ----------------------------------------------
+2026-01-06 11:51:04 | INFO | root | Starting baseline CNN classifier experiment
+2026-01-06 11:51:04 | INFO | root | ----------------------------------------------
+2026-01-06 11:54:10 | INFO | root | Logging initialized
+2026-01-06 11:54:10 | INFO | root | ==============================================
+2026-01-06 11:54:10 | INFO | root | Starting experiment: Latent Compression Study
+2026-01-06 11:54:10 | INFO | root | ==============================================
+2026-01-06 11:54:10 | INFO | root | Configuration: Config(data_dir='./data', out_dir='./outputs', batch_size=256, num_workers=2, ae_epochs=12, ae_lr=0.001, ae_weight_decay=1e-05, clf_epochs=12, clf_lr=0.0003, clf_weight_decay=0.0001, latent_dims=(4, 8, 16, 32, 64, 128, 256, 512), seed=42, save_recon_grids=True, recon_grid_n=32)
+2026-01-06 11:54:10 | INFO | root | Using device: mps
+2026-01-06 11:54:10 | INFO | root | Output directory: ./outputs
+2026-01-06 11:54:10 | INFO | root | Loading Fashion-MNIST dataset
+2026-01-06 11:54:10 | INFO | root | Data loaded | train batches=235 | test batches=40 | batch_size=256
+2026-01-06 11:54:10 | INFO | root | ----------------------------------------------
+2026-01-06 11:54:10 | INFO | root | Starting baseline CNN classifier experiment
+2026-01-06 11:54:10 | INFO | root | ----------------------------------------------
+2026-01-06 11:54:10 | INFO | root | [BASELINE] Training started | epochs=12 | lr=3.0e-04
+2026-01-06 11:54:16 | INFO | root | [BASELINE][epoch 01/12] loss=0.8585 | test_acc=0.8064
+2026-01-06 11:54:21 | INFO | root | [BASELINE][epoch 02/12] loss=0.4735 | test_acc=0.8363
+2026-01-06 11:54:26 | INFO | root | [BASELINE][epoch 03/12] loss=0.4145 | test_acc=0.8500
+2026-01-06 11:54:32 | INFO | root | [BASELINE][epoch 04/12] loss=0.3784 | test_acc=0.8616
+2026-01-06 11:54:37 | INFO | root | [BASELINE][epoch 05/12] loss=0.3536 | test_acc=0.8681
+2026-01-06 11:54:42 | INFO | root | [BASELINE][epoch 06/12] loss=0.3355 | test_acc=0.8731
+2026-01-06 11:54:47 | INFO | root | [BASELINE][epoch 07/12] loss=0.3205 | test_acc=0.8754
+2026-01-06 11:54:53 | INFO | root | [BASELINE][epoch 08/12] loss=0.3046 | test_acc=0.8797
+2026-01-06 11:54:58 | INFO | root | [BASELINE][epoch 09/12] loss=0.2938 | test_acc=0.8859
+2026-01-06 11:55:03 | INFO | root | [BASELINE][epoch 10/12] loss=0.2816 | test_acc=0.8871
+2026-01-06 11:55:09 | INFO | root | [BASELINE][epoch 11/12] loss=0.2734 | test_acc=0.8908
+2026-01-06 11:55:14 | INFO | root | [BASELINE][epoch 12/12] loss=0.2652 | test_acc=0.8914
+2026-01-06 11:55:14 | INFO | root | [BASELINE] Training finished | best_test_acc=0.8914
+2026-01-06 11:55:14 | INFO | root | Baseline completed | accuracy=0.8914 | time=63.87s | energy=1916.17J
+2026-01-06 11:55:14 | INFO | root | ----------------------------------------------
+2026-01-06 11:55:14 | INFO | root | Starting autoencoder experiments
+2026-01-06 11:55:14 | INFO | root | Latent dimensions: (4, 8, 16, 32, 64, 128, 256, 512)
+2026-01-06 11:55:14 | INFO | root | ----------------------------------------------
+2026-01-06 11:55:14 | INFO | root | >>> Latent dimension = 4
+2026-01-06 11:55:14 | INFO | root | Training autoencoder (latent_dim=4)
+2026-01-06 11:55:14 | INFO | root | [AE] Training started | epochs=12 | lr=1.0e-03 | weight_decay=1.0e-05
+2026-01-06 11:55:18 | INFO | root | [AE][epoch 01/12] train_mse=0.053108
+2026-01-06 11:55:21 | INFO | root | [AE][epoch 02/12] train_mse=0.029696
+2026-01-06 11:55:25 | INFO | root | [AE][epoch 03/12] train_mse=0.026777
+2026-01-06 11:55:28 | INFO | root | [AE][epoch 04/12] train_mse=0.025520
+2026-01-06 11:55:31 | INFO | root | [AE][epoch 05/12] train_mse=0.024758
+2026-01-06 11:55:35 | INFO | root | [AE][epoch 06/12] train_mse=0.024182
+2026-01-06 11:55:38 | INFO | root | [AE][epoch 07/12] train_mse=0.023747
+2026-01-06 11:55:41 | INFO | root | [AE][epoch 08/12] train_mse=0.023412
+2026-01-06 11:55:45 | INFO | root | [AE][epoch 09/12] train_mse=0.023114
+2026-01-06 11:55:48 | INFO | root | [AE][epoch 10/12] train_mse=0.022879
+2026-01-06 11:55:51 | INFO | root | [AE][epoch 11/12] train_mse=0.022675
+2026-01-06 11:55:55 | INFO | root | [AE][epoch 12/12] train_mse=0.022468
+2026-01-06 11:55:55 | INFO | root | [AE] Training finished
+2026-01-06 11:55:55 | INFO | root | Autoencoder training completed | latent_dim=4 | time=40.52s
+2026-01-06 11:55:55 | INFO | root | Training latent classifier (latent_dim=4)
+2026-01-06 12:01:32 | INFO | Logging initialized
+2026-01-06 12:01:32 | INFO | Device: mps
+2026-01-06 12:01:32 | INFO | Training baseline CNN
+2026-01-06 12:06:47 | INFO | Logging initialized
+2026-01-06 12:06:47 | INFO | Device: mps
+2026-01-06 12:06:47 | INFO | Training baseline CNN
+2026-01-06 12:06:47 | INFO | Training baseline CNN classifier
+2026-01-06 12:06:47 | INFO | [BASELINE] Training started | epochs=12 | lr=3.0e-04
+2026-01-06 12:06:52 | INFO | [BASELINE][epoch 01/12] loss=0.8411 | test_acc=0.8132
+2026-01-06 12:06:58 | INFO | [BASELINE][epoch 02/12] loss=0.4731 | test_acc=0.8351
+2026-01-06 12:07:03 | INFO | [BASELINE][epoch 03/12] loss=0.4104 | test_acc=0.8566
+2026-01-06 12:07:08 | INFO | [BASELINE][epoch 04/12] loss=0.3786 | test_acc=0.8595
+2026-01-06 12:07:13 | INFO | [BASELINE][epoch 05/12] loss=0.3520 | test_acc=0.8687
+2026-01-06 12:07:19 | INFO | [BASELINE][epoch 06/12] loss=0.3343 | test_acc=0.8724
+2026-01-06 12:07:24 | INFO | [BASELINE][epoch 07/12] loss=0.3191 | test_acc=0.8734
+2026-01-06 12:07:29 | INFO | [BASELINE][epoch 08/12] loss=0.3045 | test_acc=0.8830
+2026-01-06 12:07:34 | INFO | [BASELINE][epoch 09/12] loss=0.2919 | test_acc=0.8861
+2026-01-06 12:07:40 | INFO | [BASELINE][epoch 10/12] loss=0.2825 | test_acc=0.8902
+2026-01-06 12:07:45 | INFO | [BASELINE][epoch 11/12] loss=0.2703 | test_acc=0.8902
+2026-01-06 12:07:50 | INFO | [BASELINE][epoch 12/12] loss=0.2645 | test_acc=0.8937
+2026-01-06 12:07:50 | INFO | [BASELINE] Training finished | best_test_acc=0.8937
+2026-01-06 12:07:50 | INFO | Latent dim = 4
+2026-01-06 12:07:54 | INFO | [AE][01/12] train_mse=0.052400
+2026-01-06 12:07:57 | INFO | [AE][02/12] train_mse=0.029642
+2026-01-06 12:08:00 | INFO | [AE][03/12] train_mse=0.026942
+2026-01-06 12:08:03 | INFO | [AE][04/12] train_mse=0.025607
+2026-01-06 12:08:07 | INFO | [AE][05/12] train_mse=0.024708
+2026-01-06 12:08:10 | INFO | [AE][06/12] train_mse=0.024011
+2026-01-06 12:08:14 | INFO | [AE][07/12] train_mse=0.023494
+2026-01-06 12:08:17 | INFO | [AE][08/12] train_mse=0.023054
+2026-01-06 12:08:20 | INFO | [AE][09/12] train_mse=0.022697
+2026-01-06 12:08:23 | INFO | [AE][10/12] train_mse=0.022414
+2026-01-06 12:08:27 | INFO | [AE][11/12] train_mse=0.022179
+2026-01-06 12:08:30 | INFO | [AE][12/12] train_mse=0.021965
+2026-01-06 12:08:40 | INFO | [LATENT-CLF][01/12] test_acc=0.6920
+2026-01-06 12:08:41 | INFO | [LATENT-CLF][02/12] test_acc=0.7135
+2026-01-06 12:08:41 | INFO | [LATENT-CLF][03/12] test_acc=0.7221
+2026-01-06 12:08:42 | INFO | [LATENT-CLF][04/12] test_acc=0.7321
+2026-01-06 12:08:43 | INFO | [LATENT-CLF][05/12] test_acc=0.7370
+2026-01-06 12:08:43 | INFO | [LATENT-CLF][06/12] test_acc=0.7417
+2026-01-06 12:08:44 | INFO | [LATENT-CLF][07/12] test_acc=0.7414
+2026-01-06 12:08:44 | INFO | [LATENT-CLF][08/12] test_acc=0.7467
+2026-01-06 12:08:45 | INFO | [LATENT-CLF][09/12] test_acc=0.7470
+2026-01-06 12:08:46 | INFO | [LATENT-CLF][10/12] test_acc=0.7483
+2026-01-06 12:08:46 | INFO | [LATENT-CLF][11/12] test_acc=0.7535
+2026-01-06 12:08:47 | INFO | [LATENT-CLF][12/12] test_acc=0.7474
+2026-01-06 12:08:47 | INFO | Latent dim = 8
+2026-01-06 12:08:50 | INFO | [AE][01/12] train_mse=0.046894
+2026-01-06 12:08:54 | INFO | [AE][02/12] train_mse=0.022865
+2026-01-06 12:08:57 | INFO | [AE][03/12] train_mse=0.020895
+2026-01-06 12:09:01 | INFO | [AE][04/12] train_mse=0.019767
+2026-01-06 12:09:04 | INFO | [AE][05/12] train_mse=0.018972
+2026-01-06 12:09:08 | INFO | [AE][06/12] train_mse=0.018399
+2026-01-06 12:09:11 | INFO | [AE][07/12] train_mse=0.017914
+2026-01-06 12:09:14 | INFO | [AE][08/12] train_mse=0.017530
+2026-01-06 12:09:18 | INFO | [AE][09/12] train_mse=0.017204
+2026-01-06 12:09:21 | INFO | [AE][10/12] train_mse=0.016943
+2026-01-06 12:09:25 | INFO | [AE][11/12] train_mse=0.016692
+2026-01-06 12:09:28 | INFO | [AE][12/12] train_mse=0.016479
+2026-01-06 12:09:38 | INFO | [LATENT-CLF][01/12] test_acc=0.7269
+2026-01-06 12:09:39 | INFO | [LATENT-CLF][02/12] test_acc=0.7526
+2026-01-06 12:09:39 | INFO | [LATENT-CLF][03/12] test_acc=0.7654
+2026-01-06 12:09:40 | INFO | [LATENT-CLF][04/12] test_acc=0.7723
+2026-01-06 12:09:40 | INFO | [LATENT-CLF][05/12] test_acc=0.7804
+2026-01-06 12:09:41 | INFO | [LATENT-CLF][06/12] test_acc=0.7840
+2026-01-06 12:09:42 | INFO | [LATENT-CLF][07/12] test_acc=0.7885
+2026-01-06 12:09:42 | INFO | [LATENT-CLF][08/12] test_acc=0.7922
+2026-01-06 12:09:43 | INFO | [LATENT-CLF][09/12] test_acc=0.7926
+2026-01-06 12:09:44 | INFO | [LATENT-CLF][10/12] test_acc=0.7946
+2026-01-06 12:09:44 | INFO | [LATENT-CLF][11/12] test_acc=0.7964
+2026-01-06 12:09:45 | INFO | [LATENT-CLF][12/12] test_acc=0.7995
+2026-01-06 12:09:45 | INFO | Latent dim = 16
+2026-01-06 12:09:48 | INFO | [AE][01/12] train_mse=0.039215
+2026-01-06 12:09:52 | INFO | [AE][02/12] train_mse=0.017851
+2026-01-06 12:09:55 | INFO | [AE][03/12] train_mse=0.015687
+2026-01-06 12:09:58 | INFO | [AE][04/12] train_mse=0.014627
+2026-01-06 12:10:02 | INFO | [AE][05/12] train_mse=0.013941
+2026-01-06 12:10:05 | INFO | [AE][06/12] train_mse=0.013433
+2026-01-06 12:10:08 | INFO | [AE][07/12] train_mse=0.013033
+2026-01-06 12:10:12 | INFO | [AE][08/12] train_mse=0.012712
+2026-01-06 12:10:15 | INFO | [AE][09/12] train_mse=0.012456
+2026-01-06 12:10:19 | INFO | [AE][10/12] train_mse=0.012222
+2026-01-06 12:10:22 | INFO | [AE][11/12] train_mse=0.012030
+2026-01-06 12:10:25 | INFO | [AE][12/12] train_mse=0.011864
+2026-01-06 12:10:35 | INFO | [LATENT-CLF][01/12] test_acc=0.7550
+2026-01-06 12:10:36 | INFO | [LATENT-CLF][02/12] test_acc=0.7852
+2026-01-06 12:10:36 | INFO | [LATENT-CLF][03/12] test_acc=0.7978
+2026-01-06 12:10:37 | INFO | [LATENT-CLF][04/12] test_acc=0.8096
+2026-01-06 12:10:38 | INFO | [LATENT-CLF][05/12] test_acc=0.8185
+2026-01-06 12:10:38 | INFO | [LATENT-CLF][06/12] test_acc=0.8200
+2026-01-06 12:10:39 | INFO | [LATENT-CLF][07/12] test_acc=0.8221
+2026-01-06 12:10:40 | INFO | [LATENT-CLF][08/12] test_acc=0.8276
+2026-01-06 12:10:40 | INFO | [LATENT-CLF][09/12] test_acc=0.8262
+2026-01-06 12:10:41 | INFO | [LATENT-CLF][10/12] test_acc=0.8293
+2026-01-06 12:10:41 | INFO | [LATENT-CLF][11/12] test_acc=0.8314
+2026-01-06 12:10:42 | INFO | [LATENT-CLF][12/12] test_acc=0.8342
+2026-01-06 12:10:42 | INFO | Latent dim = 32
+2026-01-06 12:10:46 | INFO | [AE][01/12] train_mse=0.041496
+2026-01-06 12:10:49 | INFO | [AE][02/12] train_mse=0.015835
+2026-01-06 12:10:52 | INFO | [AE][03/12] train_mse=0.012788
+2026-01-06 12:10:56 | INFO | [AE][04/12] train_mse=0.011453
+2026-01-06 12:10:59 | INFO | [AE][05/12] train_mse=0.010703
+2026-01-06 12:11:02 | INFO | [AE][06/12] train_mse=0.010208
+2026-01-06 12:11:06 | INFO | [AE][07/12] train_mse=0.009829
+2026-01-06 12:11:09 | INFO | [AE][08/12] train_mse=0.009559
+2026-01-06 12:11:13 | INFO | [AE][09/12] train_mse=0.009310
+2026-01-06 12:11:16 | INFO | [AE][10/12] train_mse=0.009107
+2026-01-06 12:11:19 | INFO | [AE][11/12] train_mse=0.008943
+2026-01-06 12:11:22 | INFO | [AE][12/12] train_mse=0.008783
+2026-01-06 12:11:32 | INFO | [LATENT-CLF][01/12] test_acc=0.7837
+2026-01-06 12:11:33 | INFO | [LATENT-CLF][02/12] test_acc=0.8129
+2026-01-06 12:11:34 | INFO | [LATENT-CLF][03/12] test_acc=0.8229
+2026-01-06 12:11:34 | INFO | [LATENT-CLF][04/12] test_acc=0.8326
+2026-01-06 12:11:35 | INFO | [LATENT-CLF][05/12] test_acc=0.8378
+2026-01-06 12:11:35 | INFO | [LATENT-CLF][06/12] test_acc=0.8434
+2026-01-06 12:11:36 | INFO | [LATENT-CLF][07/12] test_acc=0.8468
+2026-01-06 12:11:37 | INFO | [LATENT-CLF][08/12] test_acc=0.8505
+2026-01-06 12:11:37 | INFO | [LATENT-CLF][09/12] test_acc=0.8522
+2026-01-06 12:11:38 | INFO | [LATENT-CLF][10/12] test_acc=0.8531
+2026-01-06 12:11:38 | INFO | [LATENT-CLF][11/12] test_acc=0.8569
+2026-01-06 12:11:39 | INFO | [LATENT-CLF][12/12] test_acc=0.8585
+2026-01-06 12:11:39 | INFO | Latent dim = 64
+2026-01-06 12:11:43 | INFO | [AE][01/12] train_mse=0.032305
+2026-01-06 12:11:46 | INFO | [AE][02/12] train_mse=0.012496
+2026-01-06 12:11:49 | INFO | [AE][03/12] train_mse=0.009698
+2026-01-06 12:11:53 | INFO | [AE][04/12] train_mse=0.008382
+2026-01-06 12:11:57 | INFO | [AE][05/12] train_mse=0.007646
+2026-01-06 12:12:00 | INFO | [AE][06/12] train_mse=0.007181
+2026-01-06 12:12:03 | INFO | [AE][07/12] train_mse=0.006861
+2026-01-06 12:12:07 | INFO | [AE][08/12] train_mse=0.006634
+2026-01-06 12:12:10 | INFO | [AE][09/12] train_mse=0.006432
+2026-01-06 12:12:14 | INFO | [AE][10/12] train_mse=0.006274
+2026-01-06 12:12:17 | INFO | [AE][11/12] train_mse=0.006141
+2026-01-06 12:12:20 | INFO | [AE][12/12] train_mse=0.006014
+2026-01-06 12:12:30 | INFO | [LATENT-CLF][01/12] test_acc=0.7996
+2026-01-06 12:12:31 | INFO | [LATENT-CLF][02/12] test_acc=0.8321
+2026-01-06 12:12:31 | INFO | [LATENT-CLF][03/12] test_acc=0.8421
+2026-01-06 12:12:32 | INFO | [LATENT-CLF][04/12] test_acc=0.8485
+2026-01-06 12:12:32 | INFO | [LATENT-CLF][05/12] test_acc=0.8526
+2026-01-06 12:12:33 | INFO | [LATENT-CLF][06/12] test_acc=0.8578
+2026-01-06 12:12:34 | INFO | [LATENT-CLF][07/12] test_acc=0.8598
+2026-01-06 12:12:34 | INFO | [LATENT-CLF][08/12] test_acc=0.8631
+2026-01-06 12:12:35 | INFO | [LATENT-CLF][09/12] test_acc=0.8659
+2026-01-06 12:12:35 | INFO | [LATENT-CLF][10/12] test_acc=0.8708
+2026-01-06 12:12:36 | INFO | [LATENT-CLF][11/12] test_acc=0.8708
+2026-01-06 12:12:37 | INFO | [LATENT-CLF][12/12] test_acc=0.8724
+2026-01-06 12:12:37 | INFO | Latent dim = 128
+2026-01-06 12:12:40 | INFO | [AE][01/12] train_mse=0.029533
+2026-01-06 12:12:44 | INFO | [AE][02/12] train_mse=0.011010
+2026-01-06 12:12:47 | INFO | [AE][03/12] train_mse=0.008285
+2026-01-06 12:12:50 | INFO | [AE][04/12] train_mse=0.006891
+2026-01-06 12:12:53 | INFO | [AE][05/12] train_mse=0.006003
+2026-01-06 12:12:56 | INFO | [AE][06/12] train_mse=0.005396
+2026-01-06 12:13:00 | INFO | [AE][07/12] train_mse=0.004961
+2026-01-06 12:13:03 | INFO | [AE][08/12] train_mse=0.004653
+2026-01-06 12:13:07 | INFO | [AE][09/12] train_mse=0.004426
+2026-01-06 12:13:10 | INFO | [AE][10/12] train_mse=0.004250
+2026-01-06 12:13:14 | INFO | [AE][11/12] train_mse=0.004116
+2026-01-06 12:13:17 | INFO | [AE][12/12] train_mse=0.003996
+2026-01-06 12:13:27 | INFO | [LATENT-CLF][01/12] test_acc=0.8116
+2026-01-06 12:13:28 | INFO | [LATENT-CLF][02/12] test_acc=0.8419
+2026-01-06 12:13:29 | INFO | [LATENT-CLF][03/12] test_acc=0.8506
+2026-01-06 12:13:29 | INFO | [LATENT-CLF][04/12] test_acc=0.8576
+2026-01-06 12:13:30 | INFO | [LATENT-CLF][05/12] test_acc=0.8611
+2026-01-06 12:13:30 | INFO | [LATENT-CLF][06/12] test_acc=0.8650
+2026-01-06 12:13:31 | INFO | [LATENT-CLF][07/12] test_acc=0.8687
+2026-01-06 12:13:32 | INFO | [LATENT-CLF][08/12] test_acc=0.8715
+2026-01-06 12:13:32 | INFO | [LATENT-CLF][09/12] test_acc=0.8723
+2026-01-06 12:13:33 | INFO | [LATENT-CLF][10/12] test_acc=0.8760
+2026-01-06 12:13:34 | INFO | [LATENT-CLF][11/12] test_acc=0.8774
+2026-01-06 12:13:34 | INFO | [LATENT-CLF][12/12] test_acc=0.8797
+2026-01-06 12:13:34 | INFO | Latent dim = 256
+2026-01-06 12:13:38 | INFO | [AE][01/12] train_mse=0.027610
+2026-01-06 12:13:42 | INFO | [AE][02/12] train_mse=0.010660
+2026-01-06 12:13:45 | INFO | [AE][03/12] train_mse=0.007830
+2026-01-06 12:13:49 | INFO | [AE][04/12] train_mse=0.006279
+2026-01-06 12:13:52 | INFO | [AE][05/12] train_mse=0.005285
+2026-01-06 12:13:55 | INFO | [AE][06/12] train_mse=0.004597
+2026-01-06 12:13:59 | INFO | [AE][07/12] train_mse=0.004084
+2026-01-06 12:14:02 | INFO | [AE][08/12] train_mse=0.003686
+2026-01-06 12:14:06 | INFO | [AE][09/12] train_mse=0.003397
+2026-01-06 12:14:09 | INFO | [AE][10/12] train_mse=0.003133
+2026-01-06 12:14:13 | INFO | [AE][11/12] train_mse=0.002931
+2026-01-06 12:14:16 | INFO | [AE][12/12] train_mse=0.002761
+2026-01-06 12:14:26 | INFO | [LATENT-CLF][01/12] test_acc=0.8300
+2026-01-06 12:14:27 | INFO | [LATENT-CLF][02/12] test_acc=0.8475
+2026-01-06 12:14:28 | INFO | [LATENT-CLF][03/12] test_acc=0.8574
+2026-01-06 12:14:28 | INFO | [LATENT-CLF][04/12] test_acc=0.8621
+2026-01-06 12:14:29 | INFO | [LATENT-CLF][05/12] test_acc=0.8678
+2026-01-06 12:14:29 | INFO | [LATENT-CLF][06/12] test_acc=0.8732
+2026-01-06 12:14:30 | INFO | [LATENT-CLF][07/12] test_acc=0.8744
+2026-01-06 12:14:31 | INFO | [LATENT-CLF][08/12] test_acc=0.8770
+2026-01-06 12:14:31 | INFO | [LATENT-CLF][09/12] test_acc=0.8780
+2026-01-06 12:14:32 | INFO | [LATENT-CLF][10/12] test_acc=0.8806
+2026-01-06 12:14:32 | INFO | [LATENT-CLF][11/12] test_acc=0.8822
+2026-01-06 12:14:33 | INFO | [LATENT-CLF][12/12] test_acc=0.8826
+2026-01-06 12:14:33 | INFO | Latent dim = 512
+2026-01-06 12:14:37 | INFO | [AE][01/12] train_mse=0.026933
+2026-01-06 12:14:40 | INFO | [AE][02/12] train_mse=0.009896
+2026-01-06 12:14:44 | INFO | [AE][03/12] train_mse=0.007026
+2026-01-06 12:14:48 | INFO | [AE][04/12] train_mse=0.005421
+2026-01-06 12:14:51 | INFO | [AE][05/12] train_mse=0.004415
+2026-01-06 12:14:55 | INFO | [AE][06/12] train_mse=0.003746
+2026-01-06 12:14:58 | INFO | [AE][07/12] train_mse=0.003246
+2026-01-06 12:15:02 | INFO | [AE][08/12] train_mse=0.002862
+2026-01-06 12:15:05 | INFO | [AE][09/12] train_mse=0.002563
+2026-01-06 12:15:09 | INFO | [AE][10/12] train_mse=0.002332
+2026-01-06 12:15:12 | INFO | [AE][11/12] train_mse=0.002121
+2026-01-06 12:15:15 | INFO | [AE][12/12] train_mse=0.001963
+2026-01-06 12:15:26 | INFO | [LATENT-CLF][01/12] test_acc=0.8450
+2026-01-06 12:15:26 | INFO | [LATENT-CLF][02/12] test_acc=0.8571
+2026-01-06 12:15:27 | INFO | [LATENT-CLF][03/12] test_acc=0.8663
+2026-01-06 12:15:27 | INFO | [LATENT-CLF][04/12] test_acc=0.8703
+2026-01-06 12:15:28 | INFO | [LATENT-CLF][05/12] test_acc=0.8758
+2026-01-06 12:15:29 | INFO | [LATENT-CLF][06/12] test_acc=0.8786
+2026-01-06 12:15:29 | INFO | [LATENT-CLF][07/12] test_acc=0.8810
+2026-01-06 12:15:30 | INFO | [LATENT-CLF][08/12] test_acc=0.8843
+2026-01-06 12:15:31 | INFO | [LATENT-CLF][09/12] test_acc=0.8849
+2026-01-06 12:15:31 | INFO | [LATENT-CLF][10/12] test_acc=0.8849
+2026-01-06 12:15:32 | INFO | [LATENT-CLF][11/12] test_acc=0.8882
+2026-01-06 12:15:32 | INFO | [LATENT-CLF][12/12] test_acc=0.8902
+2026-01-06 12:15:33 | INFO | Experiment completed successfully
+2026-01-06 12:26:02 | INFO | Logging initialized
+2026-01-06 12:26:02 | INFO | Device: mps
+2026-01-06 12:26:02 | INFO | Training baseline CNN classifier
+2026-01-06 12:26:02 | INFO | [BASELINE] Training started | epochs=12 | lr=3.0e-04
+2026-01-06 12:26:08 | INFO | [BASELINE][epoch 01/12] loss=0.8411 | test_acc=0.8132
+2026-01-06 12:26:13 | INFO | [BASELINE][epoch 02/12] loss=0.4731 | test_acc=0.8351
+2026-01-06 12:26:19 | INFO | [BASELINE][epoch 03/12] loss=0.4104 | test_acc=0.8566
+2026-01-06 12:26:24 | INFO | [BASELINE][epoch 04/12] loss=0.3786 | test_acc=0.8595
+2026-01-06 12:26:30 | INFO | [BASELINE][epoch 05/12] loss=0.3520 | test_acc=0.8687
+2026-01-06 12:26:35 | INFO | [BASELINE][epoch 06/12] loss=0.3343 | test_acc=0.8724
+2026-01-06 12:26:40 | INFO | [BASELINE][epoch 07/12] loss=0.3191 | test_acc=0.8734
+2026-01-06 12:26:46 | INFO | [BASELINE][epoch 08/12] loss=0.3045 | test_acc=0.8830
+2026-01-06 12:26:51 | INFO | [BASELINE][epoch 09/12] loss=0.2919 | test_acc=0.8861
+2026-01-06 12:26:57 | INFO | [BASELINE][epoch 10/12] loss=0.2825 | test_acc=0.8902
+2026-01-06 12:27:02 | INFO | [BASELINE][epoch 11/12] loss=0.2703 | test_acc=0.8902
+2026-01-06 12:27:08 | INFO | [BASELINE][epoch 12/12] loss=0.2645 | test_acc=0.8937
+2026-01-06 12:27:08 | INFO | [BASELINE] Training finished | best_test_acc=0.8937
+2026-01-06 12:27:08 | INFO | Training baseline MLP classifier
+2026-01-06 12:27:08 | INFO | [BASELINE] Training started | epochs=12 | lr=3.0e-04
+2026-01-06 12:27:13 | INFO | [BASELINE][epoch 01/12] loss=0.7911 | test_acc=0.8207
+2026-01-06 12:27:19 | INFO | [BASELINE][epoch 02/12] loss=0.4688 | test_acc=0.8437
+2026-01-06 12:27:24 | INFO | [BASELINE][epoch 03/12] loss=0.4115 | test_acc=0.8557
+2026-01-06 12:27:29 | INFO | [BASELINE][epoch 04/12] loss=0.3744 | test_acc=0.8617
+2026-01-06 12:27:34 | INFO | [BASELINE][epoch 05/12] loss=0.3563 | test_acc=0.8684
+2026-01-06 12:27:39 | INFO | [BASELINE][epoch 06/12] loss=0.3379 | test_acc=0.8650
+2026-01-06 12:27:44 | INFO | [BASELINE][epoch 07/12] loss=0.3212 | test_acc=0.8707
+2026-01-06 12:27:50 | INFO | [BASELINE][epoch 08/12] loss=0.3099 | test_acc=0.8770
+2026-01-06 12:27:55 | INFO | [BASELINE][epoch 09/12] loss=0.3017 | test_acc=0.8760
+2026-01-06 12:28:00 | INFO | [BASELINE][epoch 10/12] loss=0.2893 | test_acc=0.8798
+2026-01-06 12:28:05 | INFO | [BASELINE][epoch 11/12] loss=0.2845 | test_acc=0.8781
+2026-01-06 12:28:10 | INFO | [BASELINE][epoch 12/12] loss=0.2757 | test_acc=0.8793
+2026-01-06 12:28:10 | INFO | [BASELINE] Training finished | best_test_acc=0.8798
+2026-01-06 12:28:10 | INFO | MLP baseline completed | accuracy=0.8798 | time=62.68s | energy=1880.32J
+2026-01-06 12:28:10 | INFO | Latent dim = 4
+2026-01-06 12:28:14 | INFO | [AE][01/12] train_mse=0.056603
+2026-01-06 12:28:17 | INFO | [AE][02/12] train_mse=0.028504
+2026-01-06 12:28:20 | INFO | [AE][03/12] train_mse=0.026017
+2026-01-06 12:28:24 | INFO | [AE][04/12] train_mse=0.024878
+2026-01-06 12:28:27 | INFO | [AE][05/12] train_mse=0.024110
+2026-01-06 12:28:31 | INFO | [AE][06/12] train_mse=0.023510
+2026-01-06 12:28:34 | INFO | [AE][07/12] train_mse=0.023036
+2026-01-06 12:28:37 | INFO | [AE][08/12] train_mse=0.022617
+2026-01-06 12:28:41 | INFO | [AE][09/12] train_mse=0.022311
+2026-01-06 12:34:45 | INFO | [AE][10/12] train_mse=0.022047
+2026-01-06 12:34:48 | INFO | [AE][11/12] train_mse=0.021846
+2026-01-06 12:34:51 | INFO | [AE][12/12] train_mse=0.021646
+2026-01-06 12:35:02 | INFO | [LATENT-CLF][01/12] test_acc=0.6762
+2026-01-06 12:35:02 | INFO | [LATENT-CLF][02/12] test_acc=0.6958
+2026-01-06 12:35:03 | INFO | [LATENT-CLF][03/12] test_acc=0.7113
+2026-01-06 12:35:04 | INFO | [LATENT-CLF][04/12] test_acc=0.7232
+2026-01-06 12:35:04 | INFO | [LATENT-CLF][05/12] test_acc=0.7313
+2026-01-06 12:35:05 | INFO | [LATENT-CLF][06/12] test_acc=0.7369
+2026-01-06 12:35:05 | INFO | [LATENT-CLF][07/12] test_acc=0.7447
+2026-01-06 12:35:06 | INFO | [LATENT-CLF][08/12] test_acc=0.7456
+2026-01-06 12:35:07 | INFO | [LATENT-CLF][09/12] test_acc=0.7459
+2026-01-06 12:35:07 | INFO | [LATENT-CLF][10/12] test_acc=0.7512
+2026-01-06 12:35:08 | INFO | [LATENT-CLF][11/12] test_acc=0.7534
+2026-01-06 12:35:09 | INFO | [LATENT-CLF][12/12] test_acc=0.7563
+2026-01-06 12:35:09 | INFO | Latent dim = 8
+2026-01-06 12:35:12 | INFO | [AE][01/12] train_mse=0.042992
+2026-01-06 12:35:15 | INFO | [AE][02/12] train_mse=0.022080
+2026-01-06 12:35:19 | INFO | [AE][03/12] train_mse=0.020217
+2026-01-06 12:35:22 | INFO | [AE][04/12] train_mse=0.019131
+2026-01-06 12:35:26 | INFO | [AE][05/12] train_mse=0.018362
+2026-01-06 12:35:29 | INFO | [AE][06/12] train_mse=0.017804
+2026-01-06 12:35:32 | INFO | [AE][07/12] train_mse=0.017355
+2026-01-06 12:35:35 | INFO | [AE][08/12] train_mse=0.016987
+2026-01-06 12:35:39 | INFO | [AE][09/12] train_mse=0.016665
+2026-01-06 12:35:42 | INFO | [AE][10/12] train_mse=0.016411
+2026-01-06 12:35:45 | INFO | [AE][11/12] train_mse=0.016159
+2026-01-06 12:35:49 | INFO | [AE][12/12] train_mse=0.015972
+2026-01-06 12:35:59 | INFO | [LATENT-CLF][01/12] test_acc=0.7356
+2026-01-06 12:36:00 | INFO | [LATENT-CLF][02/12] test_acc=0.7674
+2026-01-06 12:36:01 | INFO | [LATENT-CLF][03/12] test_acc=0.7772
+2026-01-06 12:36:01 | INFO | [LATENT-CLF][04/12] test_acc=0.7836
+2026-01-06 12:36:02 | INFO | [LATENT-CLF][05/12] test_acc=0.7897
+2026-01-06 12:36:02 | INFO | [LATENT-CLF][06/12] test_acc=0.7956
+2026-01-06 12:36:03 | INFO | [LATENT-CLF][07/12] test_acc=0.7952
+2026-01-06 12:36:04 | INFO | [LATENT-CLF][08/12] test_acc=0.8011
+2026-01-06 12:36:04 | INFO | [LATENT-CLF][09/12] test_acc=0.8007
+2026-01-06 12:36:05 | INFO | [LATENT-CLF][10/12] test_acc=0.8019
+2026-01-06 12:36:06 | INFO | [LATENT-CLF][11/12] test_acc=0.8037
+2026-01-06 12:36:06 | INFO | [LATENT-CLF][12/12] test_acc=0.8067
+2026-01-06 12:36:06 | INFO | Latent dim = 16
+2026-01-06 12:36:10 | INFO | [AE][01/12] train_mse=0.035551
+2026-01-06 12:36:13 | INFO | [AE][02/12] train_mse=0.016947
+2026-01-06 12:36:17 | INFO | [AE][03/12] train_mse=0.014907
+2026-01-06 12:36:20 | INFO | [AE][04/12] train_mse=0.013887
+2026-01-06 12:36:24 | INFO | [AE][05/12] train_mse=0.013228
+2026-01-06 12:36:27 | INFO | [AE][06/12] train_mse=0.012780
+2026-01-06 12:36:31 | INFO | [AE][07/12] train_mse=0.012434
+2026-01-06 12:36:34 | INFO | [AE][08/12] train_mse=0.012165
+2026-01-06 12:36:37 | INFO | [AE][09/12] train_mse=0.011940
+2026-01-06 12:36:41 | INFO | [AE][10/12] train_mse=0.011749
+2026-01-06 12:36:44 | INFO | [AE][11/12] train_mse=0.011583
+2026-01-06 12:36:48 | INFO | [AE][12/12] train_mse=0.011443
+2026-01-06 12:36:58 | INFO | [LATENT-CLF][01/12] test_acc=0.7600
+2026-01-06 12:36:58 | INFO | [LATENT-CLF][02/12] test_acc=0.7881
+2026-01-06 12:36:59 | INFO | [LATENT-CLF][03/12] test_acc=0.8037
+2026-01-06 12:36:59 | INFO | [LATENT-CLF][04/12] test_acc=0.8121
+2026-01-06 12:37:00 | INFO | [LATENT-CLF][05/12] test_acc=0.8180
+2026-01-06 12:37:01 | INFO | [LATENT-CLF][06/12] test_acc=0.8237
+2026-01-06 12:37:01 | INFO | [LATENT-CLF][07/12] test_acc=0.8264
+2026-01-06 12:37:02 | INFO | [LATENT-CLF][08/12] test_acc=0.8309
+2026-01-06 12:37:02 | INFO | [LATENT-CLF][09/12] test_acc=0.8334
+2026-01-06 12:37:03 | INFO | [LATENT-CLF][10/12] test_acc=0.8359
+2026-01-06 12:37:04 | INFO | [LATENT-CLF][11/12] test_acc=0.8363
+2026-01-06 12:37:04 | INFO | [LATENT-CLF][12/12] test_acc=0.8385
+2026-01-06 12:37:04 | INFO | Latent dim = 32
+2026-01-06 12:37:08 | INFO | [AE][01/12] train_mse=0.037973
+2026-01-06 12:37:11 | INFO | [AE][02/12] train_mse=0.015332
+2026-01-06 12:37:15 | INFO | [AE][03/12] train_mse=0.012584
+2026-01-06 12:37:18 | INFO | [AE][04/12] train_mse=0.011317
+2026-01-06 12:37:22 | INFO | [AE][05/12] train_mse=0.010589
+2026-01-06 12:37:26 | INFO | [AE][06/12] train_mse=0.010105
+2026-01-06 12:37:29 | INFO | [AE][07/12] train_mse=0.009754
+2026-01-06 12:37:32 | INFO | [AE][08/12] train_mse=0.009467
+2026-01-06 12:38:00 | INFO | Logging initialized
+2026-01-06 12:38:00 | INFO | Device: mps
+2026-01-06 12:38:00 | INFO | Training baseline CNN classifier
+2026-01-06 12:38:00 | INFO | [BASELINE] Training started | epochs=12 | lr=3.0e-04
+2026-01-06 12:38:06 | INFO | [BASELINE][epoch 01/12] loss=0.8411 | test_acc=0.8132
+2026-01-06 12:38:11 | INFO | [BASELINE][epoch 02/12] loss=0.4731 | test_acc=0.8351
+2026-01-06 12:38:16 | INFO | [BASELINE][epoch 03/12] loss=0.4104 | test_acc=0.8566
+2026-01-06 12:38:21 | INFO | [BASELINE][epoch 04/12] loss=0.3786 | test_acc=0.8595
+2026-01-06 12:38:27 | INFO | [BASELINE][epoch 05/12] loss=0.3520 | test_acc=0.8687
+2026-01-06 12:38:32 | INFO | [BASELINE][epoch 06/12] loss=0.3343 | test_acc=0.8724
+2026-01-06 12:38:37 | INFO | [BASELINE][epoch 07/12] loss=0.3191 | test_acc=0.8734
+2026-01-06 12:38:43 | INFO | [BASELINE][epoch 08/12] loss=0.3045 | test_acc=0.8830
+2026-01-06 12:38:48 | INFO | [BASELINE][epoch 09/12] loss=0.2919 | test_acc=0.8861
+2026-01-06 12:38:54 | INFO | [BASELINE][epoch 10/12] loss=0.2825 | test_acc=0.8902
+2026-01-06 12:38:59 | INFO | [BASELINE][epoch 11/12] loss=0.2703 | test_acc=0.8902
+2026-01-06 12:39:04 | INFO | [BASELINE][epoch 12/12] loss=0.2645 | test_acc=0.8937
+2026-01-06 12:39:04 | INFO | [BASELINE] Training finished | best_test_acc=0.8937
+2026-01-06 12:39:04 | INFO | Training baseline MLP classifier
+2026-01-06 12:39:04 | INFO | [BASELINE] Training started | epochs=12 | lr=3.0e-04
+2026-01-06 12:39:09 | INFO | [BASELINE][epoch 01/12] loss=0.7911 | test_acc=0.8207
+2026-01-06 12:39:14 | INFO | [BASELINE][epoch 02/12] loss=0.4688 | test_acc=0.8437
+2026-01-06 12:39:20 | INFO | [BASELINE][epoch 03/12] loss=0.4115 | test_acc=0.8557
+2026-01-06 12:39:25 | INFO | [BASELINE][epoch 04/12] loss=0.3744 | test_acc=0.8617
+2026-01-06 12:39:30 | INFO | [BASELINE][epoch 05/12] loss=0.3563 | test_acc=0.8684
+2026-01-06 12:39:35 | INFO | [BASELINE][epoch 06/12] loss=0.3379 | test_acc=0.8650
+2026-01-06 12:39:40 | INFO | [BASELINE][epoch 07/12] loss=0.3212 | test_acc=0.8707
+2026-01-06 12:39:46 | INFO | [BASELINE][epoch 08/12] loss=0.3099 | test_acc=0.8770
+2026-01-06 12:39:51 | INFO | [BASELINE][epoch 09/12] loss=0.3017 | test_acc=0.8760
+2026-01-06 12:39:56 | INFO | [BASELINE][epoch 10/12] loss=0.2893 | test_acc=0.8798
+2026-01-06 12:40:01 | INFO | [BASELINE][epoch 11/12] loss=0.2845 | test_acc=0.8781
+2026-01-06 12:40:06 | INFO | [BASELINE][epoch 12/12] loss=0.2757 | test_acc=0.8793
+2026-01-06 12:40:06 | INFO | [BASELINE] Training finished | best_test_acc=0.8798
+2026-01-06 12:40:06 | INFO | MLP baseline completed | accuracy=0.8798 | time=62.16s | energy=1864.69J
+2026-01-06 12:40:06 | INFO | Latent dim = 4
+2026-01-06 12:40:10 | INFO | [AE][01/12] train_mse=0.056603
+2026-01-06 12:40:13 | INFO | [AE][02/12] train_mse=0.028504
+2026-01-06 12:40:16 | INFO | [AE][03/12] train_mse=0.026017
+2026-01-06 12:40:20 | INFO | [AE][04/12] train_mse=0.024878
+2026-01-06 12:40:23 | INFO | [AE][05/12] train_mse=0.024110
+2026-01-06 12:40:27 | INFO | [AE][06/12] train_mse=0.023510
+2026-01-06 12:40:30 | INFO | [AE][07/12] train_mse=0.023036
+2026-01-06 12:40:33 | INFO | [AE][08/12] train_mse=0.022617
+2026-01-06 12:40:37 | INFO | [AE][09/12] train_mse=0.022311
+2026-01-06 12:40:40 | INFO | [AE][10/12] train_mse=0.022047
+2026-01-06 12:40:43 | INFO | [AE][11/12] train_mse=0.021846
+2026-01-06 12:40:47 | INFO | [AE][12/12] train_mse=0.021646
+2026-01-06 12:40:57 | INFO | [LATENT-CLF][01/12] test_acc=0.6762
+2026-01-06 12:40:58 | INFO | [LATENT-CLF][02/12] test_acc=0.6958
+2026-01-06 12:40:58 | INFO | [LATENT-CLF][03/12] test_acc=0.7113
+2026-01-06 12:40:59 | INFO | [LATENT-CLF][04/12] test_acc=0.7232
+2026-01-06 12:40:59 | INFO | [LATENT-CLF][05/12] test_acc=0.7313
+2026-01-06 12:41:00 | INFO | [LATENT-CLF][06/12] test_acc=0.7369
+2026-01-06 12:41:01 | INFO | [LATENT-CLF][07/12] test_acc=0.7447
+2026-01-06 12:41:01 | INFO | [LATENT-CLF][08/12] test_acc=0.7456
+2026-01-06 12:41:02 | INFO | [LATENT-CLF][09/12] test_acc=0.7459
+2026-01-06 12:41:02 | INFO | [LATENT-CLF][10/12] test_acc=0.7512
+2026-01-06 12:41:03 | INFO | [LATENT-CLF][11/12] test_acc=0.7534
+2026-01-06 12:41:04 | INFO | [LATENT-CLF][12/12] test_acc=0.7563
+2026-01-06 12:41:04 | INFO | Latent dim = 8
+2026-01-06 12:41:07 | INFO | [AE][01/12] train_mse=0.042992
+2026-01-06 12:41:10 | INFO | [AE][02/12] train_mse=0.022080
+2026-01-06 12:41:14 | INFO | [AE][03/12] train_mse=0.020217
+2026-01-06 12:41:17 | INFO | [AE][04/12] train_mse=0.019131
+2026-01-06 12:41:20 | INFO | [AE][05/12] train_mse=0.018362
+2026-01-06 12:41:24 | INFO | [AE][06/12] train_mse=0.017804
+2026-01-06 12:41:27 | INFO | [AE][07/12] train_mse=0.017355
+2026-01-06 12:41:30 | INFO | [AE][08/12] train_mse=0.016987
+2026-01-06 12:41:34 | INFO | [AE][09/12] train_mse=0.016665
+2026-01-06 12:41:37 | INFO | [AE][10/12] train_mse=0.016411
+2026-01-06 12:41:41 | INFO | [AE][11/12] train_mse=0.016159
+2026-01-06 12:41:44 | INFO | [AE][12/12] train_mse=0.015972
+2026-01-06 12:41:54 | INFO | [LATENT-CLF][01/12] test_acc=0.7356
+2026-01-06 12:41:54 | INFO | [LATENT-CLF][02/12] test_acc=0.7674
+2026-01-06 12:41:55 | INFO | [LATENT-CLF][03/12] test_acc=0.7772
+2026-01-06 12:41:56 | INFO | [LATENT-CLF][04/12] test_acc=0.7836
+2026-01-06 12:41:56 | INFO | [LATENT-CLF][05/12] test_acc=0.7897
+2026-01-06 12:41:57 | INFO | [LATENT-CLF][06/12] test_acc=0.7956
+2026-01-06 12:41:57 | INFO | [LATENT-CLF][07/12] test_acc=0.7952
+2026-01-06 12:41:58 | INFO | [LATENT-CLF][08/12] test_acc=0.8011
+2026-01-06 12:41:59 | INFO | [LATENT-CLF][09/12] test_acc=0.8007
+2026-01-06 12:41:59 | INFO | [LATENT-CLF][10/12] test_acc=0.8019
+2026-01-06 12:42:00 | INFO | [LATENT-CLF][11/12] test_acc=0.8037
+2026-01-06 12:42:00 | INFO | [LATENT-CLF][12/12] test_acc=0.8067
+2026-01-06 12:42:00 | INFO | Latent dim = 16
+2026-01-06 12:42:04 | INFO | [AE][01/12] train_mse=0.035551
+2026-01-06 12:42:07 | INFO | [AE][02/12] train_mse=0.016947
+2026-01-06 12:42:10 | INFO | [AE][03/12] train_mse=0.014907
+2026-01-06 12:42:14 | INFO | [AE][04/12] train_mse=0.013887
+2026-01-06 12:42:17 | INFO | [AE][05/12] train_mse=0.013228
+2026-01-06 12:42:21 | INFO | [AE][06/12] train_mse=0.012780
+2026-01-06 12:42:24 | INFO | [AE][07/12] train_mse=0.012434
+2026-01-06 12:42:27 | INFO | [AE][08/12] train_mse=0.012165
+2026-01-06 12:42:31 | INFO | [AE][09/12] train_mse=0.011940
+2026-01-06 12:42:34 | INFO | [AE][10/12] train_mse=0.011749
+2026-01-06 12:42:37 | INFO | [AE][11/12] train_mse=0.011583
+2026-01-06 12:42:41 | INFO | [AE][12/12] train_mse=0.011443
+2026-01-06 12:42:51 | INFO | [LATENT-CLF][01/12] test_acc=0.7600
+2026-01-06 12:42:51 | INFO | [LATENT-CLF][02/12] test_acc=0.7881
+2026-01-06 12:42:52 | INFO | [LATENT-CLF][03/12] test_acc=0.8037
+2026-01-06 12:42:53 | INFO | [LATENT-CLF][04/12] test_acc=0.8121
+2026-01-06 12:42:53 | INFO | [LATENT-CLF][05/12] test_acc=0.8180
+2026-01-06 12:42:54 | INFO | [LATENT-CLF][06/12] test_acc=0.8237
+2026-01-06 12:42:54 | INFO | [LATENT-CLF][07/12] test_acc=0.8264
+2026-01-06 12:42:55 | INFO | [LATENT-CLF][08/12] test_acc=0.8309
+2026-01-06 12:42:56 | INFO | [LATENT-CLF][09/12] test_acc=0.8334
+2026-01-06 12:42:56 | INFO | [LATENT-CLF][10/12] test_acc=0.8359
+2026-01-06 12:42:57 | INFO | [LATENT-CLF][11/12] test_acc=0.8363
+2026-01-06 12:42:57 | INFO | [LATENT-CLF][12/12] test_acc=0.8385
+2026-01-06 12:42:57 | INFO | Latent dim = 32
+2026-01-06 12:43:01 | INFO | [AE][01/12] train_mse=0.037973
+2026-01-06 12:43:04 | INFO | [AE][02/12] train_mse=0.015332
+2026-01-06 12:43:08 | INFO | [AE][03/12] train_mse=0.012584
+2026-01-06 12:43:11 | INFO | [AE][04/12] train_mse=0.011317
+2026-01-06 12:43:14 | INFO | [AE][05/12] train_mse=0.010589
+2026-01-06 12:43:18 | INFO | [AE][06/12] train_mse=0.010105
+2026-01-06 12:43:21 | INFO | [AE][07/12] train_mse=0.009754
+2026-01-06 12:43:24 | INFO | [AE][08/12] train_mse=0.009467
+2026-01-06 12:43:28 | INFO | [AE][09/12] train_mse=0.009241
+2026-01-06 12:43:31 | INFO | [AE][10/12] train_mse=0.009047
+2026-01-06 12:43:35 | INFO | [AE][11/12] train_mse=0.008866
+2026-01-06 12:43:38 | INFO | [AE][12/12] train_mse=0.008723
+2026-01-06 12:43:48 | INFO | [LATENT-CLF][01/12] test_acc=0.7806
+2026-01-06 12:43:49 | INFO | [LATENT-CLF][02/12] test_acc=0.8133
+2026-01-06 12:43:49 | INFO | [LATENT-CLF][03/12] test_acc=0.8265
+2026-01-06 12:43:50 | INFO | [LATENT-CLF][04/12] test_acc=0.8351
+2026-01-06 12:43:51 | INFO | [LATENT-CLF][05/12] test_acc=0.8404
+2026-01-06 12:43:51 | INFO | [LATENT-CLF][06/12] test_acc=0.8425
+2026-01-06 12:43:52 | INFO | [LATENT-CLF][07/12] test_acc=0.8466
+2026-01-06 12:43:52 | INFO | [LATENT-CLF][08/12] test_acc=0.8489
+2026-01-06 12:43:53 | INFO | [LATENT-CLF][09/12] test_acc=0.8513
+2026-01-06 12:43:54 | INFO | [LATENT-CLF][10/12] test_acc=0.8539
+2026-01-06 12:43:54 | INFO | [LATENT-CLF][11/12] test_acc=0.8543
+2026-01-06 12:43:55 | INFO | [LATENT-CLF][12/12] test_acc=0.8578
+2026-01-06 12:43:55 | INFO | Latent dim = 64
+2026-01-06 12:43:58 | INFO | [AE][01/12] train_mse=0.034479
+2026-01-06 12:44:02 | INFO | [AE][02/12] train_mse=0.012867
+2026-01-06 12:44:05 | INFO | [AE][03/12] train_mse=0.009904
+2026-01-06 12:44:08 | INFO | [AE][04/12] train_mse=0.008528
+2026-01-06 12:44:12 | INFO | [AE][05/12] train_mse=0.007734
+2026-01-06 12:44:15 | INFO | [AE][06/12] train_mse=0.007260
+2026-01-06 12:44:18 | INFO | [AE][07/12] train_mse=0.006928
+2026-01-06 12:44:22 | INFO | [AE][08/12] train_mse=0.006688
+2026-01-06 12:44:25 | INFO | [AE][09/12] train_mse=0.006476
+2026-01-06 12:44:29 | INFO | [AE][10/12] train_mse=0.006321
+2026-01-06 12:44:32 | INFO | [AE][11/12] train_mse=0.006191
+2026-01-06 12:44:35 | INFO | [AE][12/12] train_mse=0.006056
+2026-01-06 12:44:45 | INFO | [LATENT-CLF][01/12] test_acc=0.7968
+2026-01-06 12:44:46 | INFO | [LATENT-CLF][02/12] test_acc=0.8293
+2026-01-06 12:44:47 | INFO | [LATENT-CLF][03/12] test_acc=0.8408
+2026-01-06 12:44:47 | INFO | [LATENT-CLF][04/12] test_acc=0.8484
+2026-01-06 12:44:48 | INFO | [LATENT-CLF][05/12] test_acc=0.8535
+2026-01-06 12:44:48 | INFO | [LATENT-CLF][06/12] test_acc=0.8566
+2026-01-06 12:44:49 | INFO | [LATENT-CLF][07/12] test_acc=0.8613
+2026-01-06 12:44:49 | INFO | [LATENT-CLF][08/12] test_acc=0.8633
+2026-01-06 12:44:50 | INFO | [LATENT-CLF][09/12] test_acc=0.8665
+2026-01-06 12:44:51 | INFO | [LATENT-CLF][10/12] test_acc=0.8677
+2026-01-06 12:44:51 | INFO | [LATENT-CLF][11/12] test_acc=0.8679
+2026-01-06 12:44:52 | INFO | [LATENT-CLF][12/12] test_acc=0.8730
+2026-01-06 12:44:52 | INFO | Latent dim = 128
+2026-01-06 12:44:56 | INFO | [AE][01/12] train_mse=0.028402
+2026-01-06 12:44:59 | INFO | [AE][02/12] train_mse=0.011118
+2026-01-06 12:45:02 | INFO | [AE][03/12] train_mse=0.008220
+2026-01-06 12:45:06 | INFO | [AE][04/12] train_mse=0.006823
+2026-01-06 12:45:09 | INFO | [AE][05/12] train_mse=0.005966
+2026-01-06 12:45:12 | INFO | [AE][06/12] train_mse=0.005385
+2026-01-06 12:45:16 | INFO | [AE][07/12] train_mse=0.004982
+2026-01-06 12:45:19 | INFO | [AE][08/12] train_mse=0.004691
+2026-01-06 12:45:23 | INFO | [AE][09/12] train_mse=0.004451
+2026-01-06 12:45:26 | INFO | [AE][10/12] train_mse=0.004280
+2026-01-06 12:45:30 | INFO | [AE][11/12] train_mse=0.004142
+2026-01-06 12:45:33 | INFO | [AE][12/12] train_mse=0.004025
+2026-01-06 12:45:43 | INFO | [LATENT-CLF][01/12] test_acc=0.8120
+2026-01-06 12:45:44 | INFO | [LATENT-CLF][02/12] test_acc=0.8362
+2026-01-06 12:45:45 | INFO | [LATENT-CLF][03/12] test_acc=0.8496
+2026-01-06 12:45:45 | INFO | [LATENT-CLF][04/12] test_acc=0.8574
+2026-01-06 12:45:46 | INFO | [LATENT-CLF][05/12] test_acc=0.8636
+2026-01-06 12:45:46 | INFO | [LATENT-CLF][06/12] test_acc=0.8646
+2026-01-06 12:45:47 | INFO | [LATENT-CLF][07/12] test_acc=0.8703
+2026-01-06 12:45:48 | INFO | [LATENT-CLF][08/12] test_acc=0.8721
+2026-01-06 12:45:48 | INFO | [LATENT-CLF][09/12] test_acc=0.8727
+2026-01-06 12:45:49 | INFO | [LATENT-CLF][10/12] test_acc=0.8718
+2026-01-06 12:45:49 | INFO | [LATENT-CLF][11/12] test_acc=0.8776
+2026-01-06 12:45:50 | INFO | [LATENT-CLF][12/12] test_acc=0.8766
+2026-01-06 12:45:50 | INFO | Latent dim = 256
+2026-01-06 12:45:54 | INFO | [AE][01/12] train_mse=0.031531
+2026-01-06 12:45:57 | INFO | [AE][02/12] train_mse=0.010518
+2026-01-06 12:46:01 | INFO | [AE][03/12] train_mse=0.007397
+2026-01-06 12:46:04 | INFO | [AE][04/12] train_mse=0.005846
+2026-01-06 12:46:08 | INFO | [AE][05/12] train_mse=0.004905
+2026-01-06 12:46:11 | INFO | [AE][06/12] train_mse=0.004285
+2026-01-06 12:46:15 | INFO | [AE][07/12] train_mse=0.003831
+2026-01-06 12:46:19 | INFO | [AE][08/12] train_mse=0.003519
+2026-01-06 12:46:22 | INFO | [AE][09/12] train_mse=0.003224
+2026-01-06 12:46:26 | INFO | [AE][10/12] train_mse=0.003017
+2026-01-06 12:46:29 | INFO | [AE][11/12] train_mse=0.002824
+2026-01-06 12:46:33 | INFO | [AE][12/12] train_mse=0.002676
+2026-01-06 12:46:43 | INFO | [LATENT-CLF][01/12] test_acc=0.8297
+2026-01-06 12:46:44 | INFO | [LATENT-CLF][02/12] test_acc=0.8475
+2026-01-06 12:46:44 | INFO | [LATENT-CLF][03/12] test_acc=0.8572
+2026-01-06 12:46:45 | INFO | [LATENT-CLF][04/12] test_acc=0.8636
+2026-01-06 12:46:46 | INFO | [LATENT-CLF][05/12] test_acc=0.8680
+2026-01-06 12:46:46 | INFO | [LATENT-CLF][06/12] test_acc=0.8718
+2026-01-06 12:46:47 | INFO | [LATENT-CLF][07/12] test_acc=0.8749
+2026-01-06 12:46:47 | INFO | [LATENT-CLF][08/12] test_acc=0.8767
+2026-01-06 12:46:48 | INFO | [LATENT-CLF][09/12] test_acc=0.8771
+2026-01-06 12:46:49 | INFO | [LATENT-CLF][10/12] test_acc=0.8811
+2026-01-06 12:46:49 | INFO | [LATENT-CLF][11/12] test_acc=0.8817
+2026-01-06 12:46:50 | INFO | [LATENT-CLF][12/12] test_acc=0.8843
+2026-01-06 12:46:50 | INFO | Latent dim = 512
+2026-01-06 12:46:55 | INFO | [AE][01/12] train_mse=0.029626
+2026-01-06 12:46:59 | INFO | [AE][02/12] train_mse=0.010582
+2026-01-06 12:47:03 | INFO | [AE][03/12] train_mse=0.007255
+2026-01-06 12:47:07 | INFO | [AE][04/12] train_mse=0.005496
+2026-01-06 12:47:10 | INFO | [AE][05/12] train_mse=0.004432
+2026-01-06 12:47:14 | INFO | [AE][06/12] train_mse=0.003716
+2026-01-06 12:47:18 | INFO | [AE][07/12] train_mse=0.003232
+2026-01-06 12:47:21 | INFO | [AE][08/12] train_mse=0.002850
+2026-01-06 12:47:25 | INFO | [AE][09/12] train_mse=0.002571
+2026-01-06 12:47:28 | INFO | [AE][10/12] train_mse=0.002346
+2026-01-06 12:47:32 | INFO | [AE][11/12] train_mse=0.002162
+2026-01-06 12:47:36 | INFO | [AE][12/12] train_mse=0.001989
+2026-01-06 12:47:46 | INFO | [LATENT-CLF][01/12] test_acc=0.8394
+2026-01-06 12:47:47 | INFO | [LATENT-CLF][02/12] test_acc=0.8542
+2026-01-06 12:47:47 | INFO | [LATENT-CLF][03/12] test_acc=0.8623
+2026-01-06 12:47:48 | INFO | [LATENT-CLF][04/12] test_acc=0.8694
+2026-01-06 12:47:48 | INFO | [LATENT-CLF][05/12] test_acc=0.8745
+2026-01-06 12:47:49 | INFO | [LATENT-CLF][06/12] test_acc=0.8762
+2026-01-06 12:47:50 | INFO | [LATENT-CLF][07/12] test_acc=0.8805
+2026-01-06 12:47:50 | INFO | [LATENT-CLF][08/12] test_acc=0.8824
+2026-01-06 12:47:51 | INFO | [LATENT-CLF][09/12] test_acc=0.8844
+2026-01-06 12:47:52 | INFO | [LATENT-CLF][10/12] test_acc=0.8875
+2026-01-06 12:47:52 | INFO | [LATENT-CLF][11/12] test_acc=0.8890
+2026-01-06 12:47:53 | INFO | [LATENT-CLF][12/12] test_acc=0.8898
+2026-01-06 12:47:53 | INFO | Experiment completed successfully

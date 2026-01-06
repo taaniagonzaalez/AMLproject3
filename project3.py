@@ -1,43 +1,41 @@
 """
 Project: Effect of latent space compression on image classification performance
 Dataset: Fashion-MNIST
-Models: Convolutional Autoencoder + Latent-space Classifier
+Models:
+  - Convolutional Autoencoder + Latent-space Classifier
+  - Baseline CNN Classifier
 Framework: PyTorch
 
-Run:
-  python project_autoencoder_classifier.py
-
-Notes:
-- Trains one autoencoder per latent_dim, then trains a classifier on frozen latents.
-- Produces:
-  - A results table (printed)
-  - accuracy_vs_latent.png
-  - recon_loss_vs_latent.png
-  - recon_grid_latent_{latent_dim}.png (optional grids)
-
-If you're on Apple Silicon (MPS), it will use it automatically.
+Outputs:
+- experiment.log
+- results.csv
+- accuracy_vs_latent.png
+- recon_loss_vs_latent.png
+- recon_grid_latent_{latent_dim}.png
 """
 
 import os
-import math
+import time
+import csv
 import random
+import logging
+from logging.handlers import RotatingFileHandler
 from dataclasses import dataclass
-from typing import Dict, List, Tuple
+from typing import Tuple, List
 
 import numpy as np
 import torch
 import torch.nn as nn
 import torch.nn.functional as F
-from torch.utils.data import DataLoader
+from torch.utils.data import DataLoader, TensorDataset
 from torchvision import datasets, transforms
 from torchvision.utils import make_grid, save_image
-
 import matplotlib.pyplot as plt
 
 
-# -----------------------------
+# =====================================================
 # Config
-# -----------------------------
+# =====================================================
 @dataclass
 class Config:
     data_dir: str = "./data"
@@ -45,387 +43,450 @@ class Config:
     batch_size: int = 256
     num_workers: int = 2
 
-    # Autoencoder training
     ae_epochs: int = 12
     ae_lr: float = 1e-3
     ae_weight_decay: float = 1e-5
 
-    # Classifier training (on frozen latents)
     clf_epochs: int = 12
     clf_lr: float = 3e-4
     clf_weight_decay: float = 1e-4
 
-    # Experiment: list of latent dimensions to sweep
-    latent_dims: Tuple[int, ...] = (4, 8, 16, 32, 64, 128)
+    latent_dims: Tuple[int, ...] = (4, 8, 16, 32, 64, 128, 256, 512)
 
-    # Reproducibility
     seed: int = 42
-
-    # Save reconstruction grids
     save_recon_grids: bool = True
-    recon_grid_n: int = 32  # number of images in recon grid
+    recon_grid_n: int = 32
 
 
-# -----------------------------
-# Reproducibility / Device
-# -----------------------------
-def set_seed(seed: int) -> None:
+# =====================================================
+# Utilities
+# =====================================================
+def configure_logging(out_dir: str):
+    os.makedirs(out_dir, exist_ok=True)
+    log_file = os.path.join(out_dir, "experiment.log")
+
+    formatter = logging.Formatter(
+        "%(asctime)s | %(levelname)s | %(message)s",
+        "%Y-%m-%d %H:%M:%S",
+    )
+
+    root = logging.getLogger()
+    root.setLevel(logging.INFO)
+    root.handlers.clear()
+
+    console = logging.StreamHandler()
+    console.setFormatter(formatter)
+
+    file = RotatingFileHandler(log_file, maxBytes=5_000_000, backupCount=3)
+    file.setFormatter(formatter)
+
+    root.addHandler(console)
+    root.addHandler(file)
+
+    logging.info("Logging initialized")
+
+
+def set_seed(seed: int):
     random.seed(seed)
     np.random.seed(seed)
     torch.manual_seed(seed)
     torch.cuda.manual_seed_all(seed)
-    # Determinism can slow down; enable if you want strict reproducibility
-    torch.backends.cudnn.deterministic = False
-    torch.backends.cudnn.benchmark = True
 
 
-def get_device() -> torch.device:
+def get_device():
     if torch.cuda.is_available():
         return torch.device("cuda")
-    # Apple Silicon
     if hasattr(torch.backends, "mps") and torch.backends.mps.is_available():
         return torch.device("mps")
     return torch.device("cpu")
 
 
-# -----------------------------
+class Timer:
+    def __enter__(self):
+        self.start = time.perf_counter()
+        return self
+
+    def __exit__(self, *args):
+        self.elapsed = time.perf_counter() - self.start
+
+
+def estimate_energy(seconds: float, device: torch.device) -> float:
+    power = 150.0 if device.type == "cuda" else 30.0
+    return power * seconds
+
+
+# =====================================================
 # Data
-# -----------------------------
-def get_dataloaders(cfg: Config) -> Tuple[DataLoader, DataLoader]:
-    """
-    Fashion-MNIST images are 28x28 grayscale.
-    Preprocessing:
-      - ToTensor() => float in [0,1]
-      - (Optional) Normalize: for AE reconstruction MSE, staying in [0,1] is convenient.
-    It builds training and test datasets and wraps them in DataLoaders
-    """
-    transform = transforms.Compose([
-        transforms.ToTensor(),  # [0,1], shape [1,28,28]
-    ])
+# =====================================================
+def get_dataloaders(cfg: Config):
+    transform = transforms.ToTensor()
 
     train_ds = datasets.FashionMNIST(cfg.data_dir, train=True, download=True, transform=transform)
     test_ds = datasets.FashionMNIST(cfg.data_dir, train=False, download=True, transform=transform)
 
-    train_dl = DataLoader(
-        train_ds,
-        batch_size=cfg.batch_size,
-        shuffle=True,
-        num_workers=cfg.num_workers,
-        pin_memory=torch.cuda.is_available(),
-        drop_last=False,
-    )
-    test_dl = DataLoader(
-        test_ds,
-        batch_size=cfg.batch_size,
-        shuffle=False,
-        num_workers=cfg.num_workers,
-        pin_memory=torch.cuda.is_available(),
-        drop_last=False,
-    )
+    train_dl = DataLoader(train_ds, cfg.batch_size, shuffle=True, num_workers=cfg.num_workers)
+    test_dl = DataLoader(test_ds, cfg.batch_size, shuffle=False, num_workers=cfg.num_workers)
     return train_dl, test_dl
 
 
-# -----------------------------
+# =====================================================
 # Models
-# -----------------------------
+# =====================================================
 class ConvAutoencoder(nn.Module):
-    """
-    Encoder: 1x28x28 -> feature map -> flatten -> latent vector (dim = latent_dim)
-    Decoder: latent -> feature map -> transpose conv -> 1x28x28
-
-    This is intentionally compact and stable for Fashion-MNIST.
-    """
-    def __init__(self, latent_dim: int):
+    def __init__(self, latent_dim):
         super().__init__()
-        self.latent_dim = latent_dim
-
-        # Encoder: 28 -> 14 -> 7
         self.enc = nn.Sequential(
-            nn.Conv2d(1, 32, kernel_size=3, stride=2, padding=1),  # 28 -> 14
-            nn.ReLU(inplace=True),
-            nn.Conv2d(32, 64, kernel_size=3, stride=2, padding=1), # 14 -> 7
-            nn.ReLU(inplace=True),
+            nn.Conv2d(1, 32, 3, 2, 1), nn.ReLU(),
+            nn.Conv2d(32, 64, 3, 2, 1), nn.ReLU()
         )
-        self.enc_out_dim = 64 * 7 * 7
-        self.enc_fc = nn.Linear(self.enc_out_dim, latent_dim)
+        self.enc_fc = nn.Linear(64 * 7 * 7, latent_dim)
 
-        # Decoder
-        self.dec_fc = nn.Linear(latent_dim, self.enc_out_dim)
+        self.dec_fc = nn.Linear(latent_dim, 64 * 7 * 7)
         self.dec = nn.Sequential(
-            nn.ConvTranspose2d(64, 32, kernel_size=3, stride=2, padding=1, output_padding=1),  # 7 -> 14
-            nn.ReLU(inplace=True),
-            nn.ConvTranspose2d(32, 1, kernel_size=3, stride=2, padding=1, output_padding=1),   # 14 -> 28
-            nn.Sigmoid(),  # keep output in [0,1] for MSE against ToTensor()
+            nn.ConvTranspose2d(64, 32, 3, 2, 1, 1), nn.ReLU(),
+            nn.ConvTranspose2d(32, 1, 3, 2, 1, 1), nn.Sigmoid()
         )
 
-    def encode(self, x: torch.Tensor) -> torch.Tensor:
-        h = self.enc(x)
-        h = h.view(x.size(0), -1)
-        z = self.enc_fc(h)
-        return z
+    def encode(self, x):
+        h = self.enc(x).view(x.size(0), -1)
+        return self.enc_fc(h)
 
-    def decode(self, z: torch.Tensor) -> torch.Tensor:
-        h = self.dec_fc(z)
-        h = h.view(z.size(0), 64, 7, 7)
-        x_hat = self.dec(h)
-        return x_hat
-
-    def forward(self, x: torch.Tensor) -> Tuple[torch.Tensor, torch.Tensor]:
+    def forward(self, x):
         z = self.encode(x)
-        x_hat = self.decode(z)
-        return x_hat, z
+        h = self.dec_fc(z).view(x.size(0), 64, 7, 7)
+        return self.dec(h), z
 
 
 class LatentClassifier(nn.Module):
-    """
-    Lightweight classifier operating on latent vectors.
-    Two-layer MLP (still "lightweight") tends to be more robust than linear for small latents.
-    """
-    def __init__(self, latent_dim: int, num_classes: int = 10, hidden: int = 128, dropout: float = 0.1):
+    def __init__(self, d):
         super().__init__()
         self.net = nn.Sequential(
-            nn.Linear(latent_dim, hidden),
-            nn.ReLU(inplace=True),
-            nn.Dropout(dropout),
-            nn.Linear(hidden, num_classes),
+            nn.Linear(d, 128), nn.ReLU(), nn.Dropout(0.1),
+            nn.Linear(128, 10)
         )
 
-    def forward(self, z: torch.Tensor) -> torch.Tensor:
+    def forward(self, z):
         return self.net(z)
 
 
-# -----------------------------
-# Training / Evaluation Utils
-# -----------------------------
+class CNNClassifier(nn.Module):
+    def __init__(self):
+        super().__init__()
+        self.net = nn.Sequential(
+            nn.Conv2d(1, 32, 3, 2, 1), nn.ReLU(),
+            nn.Conv2d(32, 64, 3, 2, 1), nn.ReLU(),
+            nn.Flatten(),
+            nn.Linear(64 * 7 * 7, 128), nn.ReLU(), nn.Dropout(0.1),
+            nn.Linear(128, 10)
+        )
+
+    def forward(self, x):
+        return self.net(x)
+
+class MLPClassifier(nn.Module):
+    """
+    Baseline MLP classifier without convolution.
+    Operates on flattened 28x28 images.
+    """
+    def __init__(self, hidden_dim: int = 512):
+        super().__init__()
+        self.net = nn.Sequential(
+            nn.Flatten(),
+            nn.Linear(28 * 28, hidden_dim),
+            nn.ReLU(inplace=True),
+            nn.Dropout(0.2),
+            nn.Linear(hidden_dim, hidden_dim // 2),
+            nn.ReLU(inplace=True),
+            nn.Dropout(0.2),
+            nn.Linear(hidden_dim // 2, 10),
+        )
+
+    def forward(self, x):
+        return self.net(x)
+
+
+# =====================================================
+# Training / Evaluation
+# =====================================================
 @torch.no_grad()
-def evaluate_recon_loss(ae: ConvAutoencoder, dl: DataLoader, device: torch.device) -> float:
-    ae.eval()
-    total_loss = 0.0
-    total_n = 0
-    for x, _ in dl:
-        x = x.to(device)
-        x_hat, _ = ae(x)
-        loss = F.mse_loss(x_hat, x, reduction="sum")
-        total_loss += loss.item()
-        total_n += x.size(0)
-    return total_loss / total_n
-
-
-def train_autoencoder(ae: ConvAutoencoder, train_dl: DataLoader, test_dl: DataLoader, cfg: Config, device: torch.device) -> Dict[str, float]:
-    ae.to(device)
-    opt = torch.optim.AdamW(ae.parameters(), lr=cfg.ae_lr, weight_decay=cfg.ae_weight_decay)
-
-    best_test = float("inf")
-    for epoch in range(1, cfg.ae_epochs + 1):
-        ae.train()
-        running = 0.0
-        n = 0
-        for x, _ in train_dl:
-            x = x.to(device)
-            x_hat, _ = ae(x)
-            loss = F.mse_loss(x_hat, x)
-            opt.zero_grad(set_to_none=True)
-            loss.backward()
-            opt.step()
-
-            running += loss.item() * x.size(0)
-            n += x.size(0)
-
-        train_mse = running / n
-        test_mse = evaluate_recon_loss(ae, test_dl, device)
-
-        if test_mse < best_test:
-            best_test = test_mse
-
-        print(f"[AE] epoch {epoch:02d}/{cfg.ae_epochs} | train_mse={train_mse:.6f} | test_mse={test_mse:.6f}")
-
-    return {"ae_test_mse": best_test}
-
-
-@torch.no_grad()
-def extract_latents(ae: ConvAutoencoder, dl: DataLoader, device: torch.device) -> Tuple[torch.Tensor, torch.Tensor]:
-    """
-    Returns:
-      Z: [N, latent_dim]
-      y: [N]
-    """
-    ae.eval()
-    zs = []
-    ys = []
-    for x, y in dl:
-        x = x.to(device)
-        z = ae.encode(x)
-        zs.append(z.cpu())
-        ys.append(y.cpu())
-    return torch.cat(zs, dim=0), torch.cat(ys, dim=0)
-
-
-def train_classifier_on_latents(
-    ae: ConvAutoencoder,
-    train_dl: DataLoader,
-    test_dl: DataLoader,
-    cfg: Config,
-    device: torch.device,
-) -> Dict[str, float]:
-    """
-    Freeze encoder, compute latents, train classifier on Z.
-    """
-    ae.to(device)
-    for p in ae.parameters():
-        p.requires_grad = False
-
-    Z_train, y_train = extract_latents(ae, train_dl, device)
-    Z_test, y_test = extract_latents(ae, test_dl, device)
-
-    clf = LatentClassifier(latent_dim=Z_train.size(1)).to(device)
-    opt = torch.optim.AdamW(clf.parameters(), lr=cfg.clf_lr, weight_decay=cfg.clf_weight_decay)
-
-    # Create latent loaders (in-memory tensors)
-    train_latent_ds = torch.utils.data.TensorDataset(Z_train, y_train)
-    test_latent_ds = torch.utils.data.TensorDataset(Z_test, y_test)
-
-    train_latent_dl = DataLoader(train_latent_ds, batch_size=cfg.batch_size, shuffle=True, drop_last=False)
-    test_latent_dl = DataLoader(test_latent_ds, batch_size=cfg.batch_size, shuffle=False, drop_last=False)
-
-    best_acc = 0.0
-    for epoch in range(1, cfg.clf_epochs + 1):
-        clf.train()
-        for z, y in train_latent_dl:
-            z = z.to(device)
-            y = y.to(device)
-            logits = clf(z)
-            loss = F.cross_entropy(logits, y)
-
-            opt.zero_grad(set_to_none=True)
-            loss.backward()
-            opt.step()
-
-        acc = evaluate_classifier(clf, test_latent_dl, device)
-        best_acc = max(best_acc, acc)
-        print(f"[CLF] epoch {epoch:02d}/{cfg.clf_epochs} | test_acc={acc:.4f}")
-
-    return {"clf_best_test_acc": best_acc}
-
-
-@torch.no_grad()
-def evaluate_classifier(clf: nn.Module, dl: DataLoader, device: torch.device) -> float:
-    clf.eval()
+def evaluate_classifier(model, dl, device):
+    model.eval()
     correct = 0
     total = 0
-    for z, y in dl:
-        z = z.to(device)
-        y = y.to(device)
-        logits = clf(z)
-        pred = logits.argmax(dim=1)
+    for x, y in dl:
+        x, y = x.to(device), y.to(device)
+        pred = model(x).argmax(1)
         correct += (pred == y).sum().item()
         total += y.size(0)
     return correct / total
 
 
 @torch.no_grad()
-def save_reconstruction_grid(ae: ConvAutoencoder, dl: DataLoader, device: torch.device, out_path: str, n: int = 32) -> None:
-    """
-    Saves a grid: first row originals, second row reconstructions.
-    """
+def evaluate_recon_loss(ae, dl, device):
     ae.eval()
+    loss, n = 0.0, 0
+    for x, _ in dl:
+        x = x.to(device)
+        loss += F.mse_loss(ae(x)[0], x, reduction="sum").item()
+        n += x.size(0)
+    return loss / n
+
+
+def train_autoencoder(ae, train_dl, cfg, device):
+    opt = torch.optim.AdamW(ae.parameters(), cfg.ae_lr, weight_decay=cfg.ae_weight_decay)
+    ae.to(device)
+
+    for epoch in range(1, cfg.ae_epochs + 1):
+        ae.train()
+        running = 0.0
+        for x, _ in train_dl:
+            x = x.to(device)
+            loss = F.mse_loss(ae(x)[0], x)
+            opt.zero_grad()
+            loss.backward()
+            opt.step()
+            running += loss.item()
+
+        logging.info("[AE][%02d/%02d] train_mse=%.6f",
+                     epoch, cfg.ae_epochs, running / len(train_dl))
+
+
+def train_latent_classifier(ae, train_dl, test_dl, cfg, device):
+    for p in ae.parameters():
+        p.requires_grad = False
+
+    Ztr, Ytr = [], []
+    Zte, Yte = [], []
+
+    ae.eval()
+    for x, y in train_dl:
+        Ztr.append(ae.encode(x.to(device)).cpu())
+        Ytr.append(y)
+    for x, y in test_dl:
+        Zte.append(ae.encode(x.to(device)).cpu())
+        Yte.append(y)
+
+    Ztr, Ytr = torch.cat(Ztr), torch.cat(Ytr)
+    Zte, Yte = torch.cat(Zte), torch.cat(Yte)
+
+    clf = LatentClassifier(Ztr.size(1)).to(device)
+    opt = torch.optim.AdamW(clf.parameters(), cfg.clf_lr, weight_decay=cfg.clf_weight_decay)
+
+    tr_dl = DataLoader(TensorDataset(Ztr, Ytr), cfg.batch_size, shuffle=True)
+    te_dl = DataLoader(TensorDataset(Zte, Yte), cfg.batch_size)
+
+    best = 0.0
+    for epoch in range(1, cfg.clf_epochs + 1):
+        clf.train()
+        for z, y in tr_dl:
+            z, y = z.to(device), y.to(device)
+            loss = F.cross_entropy(clf(z), y)
+            opt.zero_grad()
+            loss.backward()
+            opt.step()
+
+        acc = evaluate_classifier(clf, te_dl, device)
+        best = max(best, acc)
+        logging.info("[LATENT-CLF][%02d/%02d] test_acc=%.4f", epoch, cfg.clf_epochs, acc)
+
+    return best
+
+def train_image_classifier(model, train_dl, test_dl, cfg, device):
+    model.to(device)
+    opt = torch.optim.AdamW(
+        model.parameters(),
+        lr=cfg.clf_lr,
+        weight_decay=cfg.clf_weight_decay,
+    )
+
+    logging.info(
+        "[BASELINE] Training started | epochs=%d | lr=%.1e",
+        cfg.clf_epochs,
+        cfg.clf_lr,
+    )
+
+    best_acc = 0.0
+    for epoch in range(1, cfg.clf_epochs + 1):
+        model.train()
+        epoch_loss = 0.0
+
+        for x, y in train_dl:
+            x, y = x.to(device), y.to(device)
+            logits = model(x)
+            loss = F.cross_entropy(logits, y)
+
+            opt.zero_grad(set_to_none=True)
+            loss.backward()
+            opt.step()
+
+            epoch_loss += loss.item()
+
+        acc = evaluate_classifier(model, test_dl, device)
+        best_acc = max(best_acc, acc)
+
+        logging.info(
+            "[BASELINE][epoch %02d/%02d] loss=%.4f | test_acc=%.4f",
+            epoch,
+            cfg.clf_epochs,
+            epoch_loss / len(train_dl),
+            acc,
+        )
+
+    logging.info(
+        "[BASELINE] Training finished | best_test_acc=%.4f",
+        best_acc,
+    )
+
+    return best_acc
+
+def save_recon_grid(ae, dl, device, path, n):
     x, _ = next(iter(dl))
     x = x[:n].to(device)
-    x_hat, _ = ae(x)
-
-    # stack originals and recons
-    grid = torch.cat([x.cpu(), x_hat.cpu()], dim=0)  # [2n,1,28,28]
-    grid = make_grid(grid, nrow=n, padding=2)
-    os.makedirs(os.path.dirname(out_path), exist_ok=True)
-    save_image(grid, out_path)
+    grid = torch.cat([x.cpu(), ae(x)[0].cpu()], 0)
+    save_image(make_grid(grid, nrow=n), path)
 
 
-def plot_metric(xs: List[int], ys: List[float], title: str, xlabel: str, ylabel: str, out_path: str) -> None:
+def plot_metric(xs, ys, title, ylabel, path):
     plt.figure()
     plt.plot(xs, ys, marker="o")
-    plt.xscale("log", base=2)  # latent dims are powers of 2 typically; visually helpful
+    plt.xscale("log", base=2)
     plt.title(title)
-    plt.xlabel(xlabel)
+    plt.xlabel("Latent dimension")
     plt.ylabel(ylabel)
-    plt.grid(True, which="both", linestyle="--", linewidth=0.5)
-    os.makedirs(os.path.dirname(out_path), exist_ok=True)
-    plt.savefig(out_path, dpi=160, bbox_inches="tight")
+    plt.grid(True)
+    plt.savefig(path)
     plt.close()
 
 
-# -----------------------------
-# Main experiment
-# -----------------------------
+# =====================================================
+# Main
+# =====================================================
 def main():
     cfg = Config()
+    configure_logging(cfg.out_dir)
     set_seed(cfg.seed)
     device = get_device()
 
-    os.makedirs(cfg.out_dir, exist_ok=True)
-    print(f"Device: {device}")
-    print(f"Outputs: {cfg.out_dir}")
-
+    logging.info("Device: %s", device)
     train_dl, test_dl = get_dataloaders(cfg)
 
-    results = []  # list of dicts
+    results = []
 
-    for latent_dim in cfg.latent_dims:
-        print("\n" + "=" * 70)
-        print(f"Latent dim = {latent_dim}")
-        print("=" * 70)
+    # Baseline 1: convolutional neural network
+    baseline = CNNClassifier().to(device)
+    logging.info("Training baseline CNN classifier")
 
-        ae = ConvAutoencoder(latent_dim=latent_dim)
+    baseline = CNNClassifier().to(device)
 
-        # Train AE
-        ae_metrics = train_autoencoder(ae, train_dl, test_dl, cfg, device)
+    with Timer() as t:
+        baseline_acc = train_image_classifier(
+            baseline,
+            train_dl,
+            test_dl,
+            cfg,
+            device,
+        )
 
-        # Optional: save reconstruction grids
+    baseline_energy = estimate_energy(t.elapsed, device)
+
+    results.append({
+        "model": "baseline",
+        "latent_dim": None,
+        "accuracy": baseline_acc,
+        "recon_loss": None,
+        "time_sec": t.elapsed,
+        "energy_joules": baseline_energy,
+    })
+
+
+    # Baseline 2: MLP 
+    logging.info("Training baseline MLP classifier")
+
+    mlp = MLPClassifier().to(device)
+
+    with Timer() as t:
+        mlp_acc = train_image_classifier(
+            mlp,
+            train_dl,
+            test_dl,
+            cfg,
+            device,
+        )
+
+    mlp_energy = estimate_energy(t.elapsed, device)
+
+    logging.info(
+        "MLP baseline completed | accuracy=%.4f | time=%.2fs | energy=%.2fJ",
+        mlp_acc,
+        t.elapsed,
+        mlp_energy,
+    )
+
+    results.append({
+        "model": "mlp_baseline",
+        "latent_dim": None,
+        "accuracy": mlp_acc,
+        "recon_loss": None,
+        "time_sec": t.elapsed,
+        "energy_joules": mlp_energy,
+    })
+
+
+
+    # Autoencoder experiments
+    for d in cfg.latent_dims:
+        logging.info("Latent dim = %d", d)
+        ae = ConvAutoencoder(d)
+
+        with Timer() as t_ae:
+            train_autoencoder(ae, train_dl, cfg, device)
+
+        recon_loss = evaluate_recon_loss(ae, test_dl, device)
+
         if cfg.save_recon_grids:
-            recon_path = os.path.join(cfg.out_dir, f"recon_grid_latent_{latent_dim}.png")
-            save_reconstruction_grid(ae, test_dl, device, recon_path, n=cfg.recon_grid_n)
-            print(f"Saved recon grid: {recon_path}")
+            save_recon_grid(
+                ae, test_dl, device,
+                os.path.join(cfg.out_dir, f"recon_grid_latent_{d}.png"),
+                cfg.recon_grid_n,
+            )
 
-        # Train classifier on frozen latents
-        clf_metrics = train_classifier_on_latents(ae, train_dl, test_dl, cfg, device)
+        with Timer() as t_clf:
+            acc = train_latent_classifier(ae, train_dl, test_dl, cfg, device)
 
-        row = {
-            "latent_dim": latent_dim,
-            "ae_test_mse": ae_metrics["ae_test_mse"],
-            "clf_best_test_acc": clf_metrics["clf_best_test_acc"],
-        }
-        results.append(row)
+        total_time = t_ae.elapsed + t_clf.elapsed
 
-    # Print results table
-    print("\n" + "#" * 70)
-    print("Final Results")
-    print("#" * 70)
-    print(f"{'latent_dim':>10} | {'ae_test_mse':>12} | {'clf_best_test_acc':>16}")
-    print("-" * 46)
-    for r in results:
-        print(f"{r['latent_dim']:>10d} | {r['ae_test_mse']:>12.6f} | {r['clf_best_test_acc']:>16.4f}")
+        results.append({
+            "model": "autoencoder",
+            "latent_dim": d,
+            "accuracy": acc,
+            "recon_loss": recon_loss,
+            "time_sec": total_time,
+            "energy_joules": estimate_energy(total_time, device),
+        })
+
+    # Save CSV
+    csv_path = os.path.join(cfg.out_dir, "results.csv")
+    with open(csv_path, "w", newline="") as f:
+        writer = csv.DictWriter(f, results[0].keys())
+        writer.writeheader()
+        writer.writerows(results)
 
     # Plots
-    xs = [r["latent_dim"] for r in results]
-    recon = [r["ae_test_mse"] for r in results]
-    acc = [r["clf_best_test_acc"] for r in results]
+    dims = [r["latent_dim"] for r in results if r["model"] == "autoencoder"]
+    accs = [r["accuracy"] for r in results if r["model"] == "autoencoder"]
+    recons = [r["recon_loss"] for r in results if r["model"] == "autoencoder"]
 
-    plot_metric(
-        xs, acc,
-        title="Classification accuracy vs latent dimension (Fashion-MNIST)",
-        xlabel="Latent dimension (log2 scale)",
-        ylabel="Test accuracy",
-        out_path=os.path.join(cfg.out_dir, "accuracy_vs_latent.png"),
-    )
-    plot_metric(
-        xs, recon,
-        title="Reconstruction MSE vs latent dimension (Fashion-MNIST)",
-        xlabel="Latent dimension (log2 scale)",
-        ylabel="Test reconstruction MSE",
-        out_path=os.path.join(cfg.out_dir, "recon_loss_vs_latent.png"),
-    )
+    plot_metric(dims, accs,
+                "Accuracy vs Latent Dimension",
+                "Test accuracy",
+                os.path.join(cfg.out_dir, "accuracy_vs_latent.png"))
 
-    print(f"\nSaved plots:")
-    print(f"  - {os.path.join(cfg.out_dir, 'accuracy_vs_latent.png')}")
-    print(f"  - {os.path.join(cfg.out_dir, 'recon_loss_vs_latent.png')}")
+    plot_metric(dims, recons,
+                "Reconstruction loss vs Latent Dimension",
+                "Test MSE",
+                os.path.join(cfg.out_dir, "recon_loss_vs_latent.png"))
+
+    logging.info("Experiment completed successfully")
 
 
 if __name__ == "__main__":

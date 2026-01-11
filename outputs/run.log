@@ -1,0 +1,627 @@
+2026-01-09 18:29:06,632 | INFO | Logging initialized.
+2026-01-09 18:29:06,632 | INFO | Log file: outputs/run.log
+2026-01-09 18:29:06,632 | INFO | Arguments: Namespace(out_dir='./outputs', data_dir='./data', latent_dims=[16, 32, 64, 128, 256], seeds=[0, 1, 2], ae_epochs=15, ae_lr=0.001, ae_weight_decay=0.0, ae_optimizer='adam', batch_size=128, num_workers=2, max_train_features=20000, max_test_features=5000, logreg_max_iter=2000, recon_eval_max_batches=0, recon_grid_n=8, log_level='INFO', log_interval=200)
+2026-01-09 18:29:06,654 | INFO | Using device: mps
+2026-01-09 18:29:08,093 | INFO | Loaded CIFAR-10: train=50000, test=10000
+2026-01-09 18:29:08,093 | INFO | === RUN START | latent_dim=16 | seed=0 ===
+2026-01-09 18:29:08,094 | INFO | Seed set to 0
+2026-01-09 18:29:08,108 | INFO | Training AE | latent_dim=16 | epochs=15 | lr=0.001
+2026-01-09 18:29:18,050 | INFO | AE epoch 1/15 | step 200 | batch_mse=0.318319
+2026-01-09 18:29:29,826 | INFO | AE epoch 1/15 completed | epoch_mse=0.369082
+2026-01-09 18:29:39,019 | INFO | AE epoch 2/15 | step 200 | batch_mse=0.292322
+2026-01-09 18:29:50,486 | INFO | AE epoch 2/15 completed | epoch_mse=0.274358
+2026-01-09 18:29:59,174 | INFO | AE epoch 3/15 | step 200 | batch_mse=0.266164
+2026-01-09 18:30:10,541 | INFO | AE epoch 3/15 completed | epoch_mse=0.270119
+2026-01-09 18:30:19,392 | INFO | AE epoch 4/15 | step 200 | batch_mse=0.255684
+2026-01-09 18:30:30,677 | INFO | AE epoch 4/15 completed | epoch_mse=0.267478
+2026-01-09 18:30:39,366 | INFO | AE epoch 5/15 | step 200 | batch_mse=0.255959
+2026-01-09 18:30:50,655 | INFO | AE epoch 5/15 completed | epoch_mse=0.265599
+2026-01-09 18:30:59,402 | INFO | AE epoch 6/15 | step 200 | batch_mse=0.266336
+2026-01-09 18:31:10,723 | INFO | AE epoch 6/15 completed | epoch_mse=0.263935
+2026-01-09 18:31:19,316 | INFO | AE epoch 7/15 | step 200 | batch_mse=0.279101
+2026-01-09 18:31:30,609 | INFO | AE epoch 7/15 completed | epoch_mse=0.262261
+2026-01-09 18:31:39,444 | INFO | AE epoch 8/15 | step 200 | batch_mse=0.248801
+2026-01-09 18:31:50,828 | INFO | AE epoch 8/15 completed | epoch_mse=0.261343
+2026-01-09 18:31:59,336 | INFO | AE epoch 9/15 | step 200 | batch_mse=0.278367
+2026-01-09 18:32:10,624 | INFO | AE epoch 9/15 completed | epoch_mse=0.260313
+2026-01-09 18:32:19,098 | INFO | AE epoch 10/15 | step 200 | batch_mse=0.264814
+2026-01-09 18:32:30,387 | INFO | AE epoch 10/15 completed | epoch_mse=0.259590
+2026-01-09 18:32:38,971 | INFO | AE epoch 11/15 | step 200 | batch_mse=0.266415
+2026-01-09 18:32:50,257 | INFO | AE epoch 11/15 completed | epoch_mse=0.259014
+2026-01-09 18:32:58,930 | INFO | AE epoch 12/15 | step 200 | batch_mse=0.253224
+2026-01-09 18:33:10,219 | INFO | AE epoch 12/15 completed | epoch_mse=0.258226
+2026-01-09 18:33:18,714 | INFO | AE epoch 13/15 | step 200 | batch_mse=0.284860
+2026-01-09 18:33:30,001 | INFO | AE epoch 13/15 completed | epoch_mse=0.257744
+2026-01-09 18:33:38,701 | INFO | AE epoch 14/15 | step 200 | batch_mse=0.262232
+2026-01-09 18:33:50,290 | INFO | AE epoch 14/15 completed | epoch_mse=0.257395
+2026-01-09 18:33:58,918 | INFO | AE epoch 15/15 | step 200 | batch_mse=0.266660
+2026-01-09 18:34:10,452 | INFO | AE epoch 15/15 completed | epoch_mse=0.256794
+2026-01-09 18:34:10,453 | INFO | AE training finished | latent_dim=16 | time=302.3s | final_mse=0.256794
+2026-01-09 18:34:45,977 | INFO | Recon MSE | train=2.563098e-01 | test=2.628905e-01
+2026-01-09 18:34:58,033 | INFO | Saved recon grid: outputs/recon_latent16_seed0.png
+2026-01-09 18:35:15,921 | INFO | Extracted latents: Z.shape=(20000, 16), y.shape=(20000,)
+2026-01-09 18:35:32,177 | INFO | Extracted latents: Z.shape=(5000, 16), y.shape=(5000,)
+2026-01-09 18:35:34,619 | INFO | LogReg test accuracy=0.3524
+2026-01-09 18:35:34,620 | INFO | === RUN END | latent_dim=16 | seed=0 ===
+2026-01-09 18:35:34,623 | INFO | Updated results CSV with 1 rows.
+2026-01-09 18:35:34,623 | INFO | === RUN START | latent_dim=16 | seed=1 ===
+2026-01-09 18:35:34,624 | INFO | Seed set to 1
+2026-01-09 18:35:34,631 | INFO | Training AE | latent_dim=16 | epochs=15 | lr=0.001
+2026-01-09 18:35:43,341 | INFO | AE epoch 1/15 | step 200 | batch_mse=0.301583
+2026-01-09 18:35:54,666 | INFO | AE epoch 1/15 completed | epoch_mse=0.375439
+2026-01-09 18:36:03,394 | INFO | AE epoch 2/15 | step 200 | batch_mse=0.275126
+2026-01-09 18:36:14,760 | INFO | AE epoch 2/15 completed | epoch_mse=0.275600
+2026-01-09 18:36:23,367 | INFO | AE epoch 3/15 | step 200 | batch_mse=0.270816
+2026-01-09 18:36:34,771 | INFO | AE epoch 3/15 completed | epoch_mse=0.269769
+2026-01-09 18:36:43,391 | INFO | AE epoch 4/15 | step 200 | batch_mse=0.236272
+2026-01-09 18:36:54,734 | INFO | AE epoch 4/15 completed | epoch_mse=0.266877
+2026-01-09 18:37:03,351 | INFO | AE epoch 5/15 | step 200 | batch_mse=0.287997
+2026-01-09 18:37:14,683 | INFO | AE epoch 5/15 completed | epoch_mse=0.265221
+2026-01-09 18:37:23,274 | INFO | AE epoch 6/15 | step 200 | batch_mse=0.290591
+2026-01-09 18:37:34,593 | INFO | AE epoch 6/15 completed | epoch_mse=0.263602
+2026-01-09 18:37:43,240 | INFO | AE epoch 7/15 | step 200 | batch_mse=0.264300
+2026-01-09 18:37:54,565 | INFO | AE epoch 7/15 completed | epoch_mse=0.262575
+2026-01-09 18:38:03,351 | INFO | AE epoch 8/15 | step 200 | batch_mse=0.269254
+2026-01-09 18:38:14,661 | INFO | AE epoch 8/15 completed | epoch_mse=0.261164
+2026-01-09 18:38:23,721 | INFO | AE epoch 9/15 | step 200 | batch_mse=0.275435
+2026-01-09 18:38:35,275 | INFO | AE epoch 9/15 completed | epoch_mse=0.260283
+2026-01-09 18:38:43,817 | INFO | AE epoch 10/15 | step 200 | batch_mse=0.253464
+2026-01-09 18:38:55,181 | INFO | AE epoch 10/15 completed | epoch_mse=0.259302
+2026-01-09 18:39:03,953 | INFO | AE epoch 11/15 | step 200 | batch_mse=0.270944
+2026-01-09 18:39:15,490 | INFO | AE epoch 11/15 completed | epoch_mse=0.258589
+2026-01-09 18:39:24,089 | INFO | AE epoch 12/15 | step 200 | batch_mse=0.256311
+2026-01-09 18:39:35,381 | INFO | AE epoch 12/15 completed | epoch_mse=0.257894
+2026-01-09 18:39:44,006 | INFO | AE epoch 13/15 | step 200 | batch_mse=0.254865
+2026-01-09 18:39:55,357 | INFO | AE epoch 13/15 completed | epoch_mse=0.257315
+2026-01-09 18:40:04,016 | INFO | AE epoch 14/15 | step 200 | batch_mse=0.244006
+2026-01-09 18:40:15,352 | INFO | AE epoch 14/15 completed | epoch_mse=0.256841
+2026-01-09 18:40:24,167 | INFO | AE epoch 15/15 | step 200 | batch_mse=0.239931
+2026-01-09 18:40:35,547 | INFO | AE epoch 15/15 completed | epoch_mse=0.256364
+2026-01-09 18:40:35,547 | INFO | AE training finished | latent_dim=16 | time=300.9s | final_mse=0.256364
+2026-01-09 18:41:10,843 | INFO | Recon MSE | train=2.548227e-01 | test=2.617298e-01
+2026-01-09 18:41:27,099 | INFO | Saved recon grid: outputs/recon_latent16_seed1.png
+2026-01-09 18:41:44,953 | INFO | Extracted latents: Z.shape=(20000, 16), y.shape=(20000,)
+2026-01-09 18:42:01,102 | INFO | Extracted latents: Z.shape=(5000, 16), y.shape=(5000,)
+2026-01-09 18:42:03,391 | INFO | LogReg test accuracy=0.3464
+2026-01-09 18:42:03,392 | INFO | === RUN END | latent_dim=16 | seed=1 ===
+2026-01-09 18:42:03,394 | INFO | Updated results CSV with 2 rows.
+2026-01-09 18:42:03,394 | INFO | === RUN START | latent_dim=16 | seed=2 ===
+2026-01-09 18:42:03,395 | INFO | Seed set to 2
+2026-01-09 18:42:03,403 | INFO | Training AE | latent_dim=16 | epochs=15 | lr=0.001
+2026-01-09 18:42:12,304 | INFO | AE epoch 1/15 | step 200 | batch_mse=0.287461
+2026-01-09 18:42:23,620 | INFO | AE epoch 1/15 completed | epoch_mse=0.365251
+2026-01-09 18:42:32,188 | INFO | AE epoch 2/15 | step 200 | batch_mse=0.266817
+2026-01-09 18:42:43,515 | INFO | AE epoch 2/15 completed | epoch_mse=0.274169
+2026-01-09 18:42:52,436 | INFO | AE epoch 3/15 | step 200 | batch_mse=0.268899
+2026-01-09 18:43:03,993 | INFO | AE epoch 3/15 completed | epoch_mse=0.269904
+2026-01-09 18:43:12,691 | INFO | AE epoch 4/15 | step 200 | batch_mse=0.266039
+2026-01-09 18:43:24,038 | INFO | AE epoch 4/15 completed | epoch_mse=0.267225
+2026-01-09 18:43:32,681 | INFO | AE epoch 5/15 | step 200 | batch_mse=0.264555
+2026-01-09 18:43:44,012 | INFO | AE epoch 5/15 completed | epoch_mse=0.265293
+2026-01-09 18:43:52,874 | INFO | AE epoch 6/15 | step 200 | batch_mse=0.248573
+2026-01-09 18:44:04,441 | INFO | AE epoch 6/15 completed | epoch_mse=0.263424
+2026-01-09 18:44:13,433 | INFO | AE epoch 7/15 | step 200 | batch_mse=0.262268
+2026-01-09 18:44:24,742 | INFO | AE epoch 7/15 completed | epoch_mse=0.261964
+2026-01-09 18:44:33,311 | INFO | AE epoch 8/15 | step 200 | batch_mse=0.271594
+2026-01-09 18:44:44,761 | INFO | AE epoch 8/15 completed | epoch_mse=0.261177
+2026-01-09 18:44:53,468 | INFO | AE epoch 9/15 | step 200 | batch_mse=0.265273
+2026-01-09 18:45:04,829 | INFO | AE epoch 9/15 completed | epoch_mse=0.260045
+2026-01-09 18:45:13,503 | INFO | AE epoch 10/15 | step 200 | batch_mse=0.263517
+2026-01-09 18:45:24,832 | INFO | AE epoch 10/15 completed | epoch_mse=0.259484
+2026-01-09 18:45:33,594 | INFO | AE epoch 11/15 | step 200 | batch_mse=0.272520
+2026-01-09 18:45:44,931 | INFO | AE epoch 11/15 completed | epoch_mse=0.258731
+2026-01-09 18:45:53,553 | INFO | AE epoch 12/15 | step 200 | batch_mse=0.262925
+2026-01-09 18:46:04,849 | INFO | AE epoch 12/15 completed | epoch_mse=0.258107
+2026-01-09 18:46:13,556 | INFO | AE epoch 13/15 | step 200 | batch_mse=0.259479
+2026-01-09 18:46:24,881 | INFO | AE epoch 13/15 completed | epoch_mse=0.257647
+2026-01-09 18:46:34,950 | INFO | AE epoch 14/15 | step 200 | batch_mse=0.273409
+2026-01-09 18:46:46,415 | INFO | AE epoch 14/15 completed | epoch_mse=0.257016
+2026-01-09 18:46:55,256 | INFO | AE epoch 15/15 | step 200 | batch_mse=0.257546
+2026-01-09 18:47:06,560 | INFO | AE epoch 15/15 completed | epoch_mse=0.256623
+2026-01-09 18:47:06,561 | INFO | AE training finished | latent_dim=16 | time=303.2s | final_mse=0.256623
+2026-01-09 18:47:41,944 | INFO | Recon MSE | train=2.554429e-01 | test=2.621357e-01
+2026-01-09 18:47:58,439 | INFO | Saved recon grid: outputs/recon_latent16_seed2.png
+2026-01-09 18:48:16,346 | INFO | Extracted latents: Z.shape=(20000, 16), y.shape=(20000,)
+2026-01-09 18:48:32,599 | INFO | Extracted latents: Z.shape=(5000, 16), y.shape=(5000,)
+2026-01-09 18:48:34,872 | INFO | LogReg test accuracy=0.3458
+2026-01-09 18:48:34,872 | INFO | === RUN END | latent_dim=16 | seed=2 ===
+2026-01-09 18:48:34,874 | INFO | Updated results CSV with 3 rows.
+2026-01-09 18:48:34,874 | INFO | === RUN START | latent_dim=32 | seed=0 ===
+2026-01-09 18:48:34,874 | INFO | Seed set to 0
+2026-01-09 18:48:34,884 | INFO | Training AE | latent_dim=32 | epochs=15 | lr=0.001
+2026-01-09 18:48:43,593 | INFO | AE epoch 1/15 | step 200 | batch_mse=0.256091
+2026-01-09 18:48:55,091 | INFO | AE epoch 1/15 completed | epoch_mse=0.334247
+2026-01-09 18:49:03,917 | INFO | AE epoch 2/15 | step 200 | batch_mse=0.203680
+2026-01-09 18:49:15,280 | INFO | AE epoch 2/15 completed | epoch_mse=0.201717
+2026-01-09 18:49:23,884 | INFO | AE epoch 3/15 | step 200 | batch_mse=0.176207
+2026-01-09 18:49:35,219 | INFO | AE epoch 3/15 completed | epoch_mse=0.195221
+2026-01-09 18:49:44,010 | INFO | AE epoch 4/15 | step 200 | batch_mse=0.202858
+2026-01-09 18:49:55,373 | INFO | AE epoch 4/15 completed | epoch_mse=0.191166
+2026-01-09 18:50:04,237 | INFO | AE epoch 5/15 | step 200 | batch_mse=0.188375
+2026-01-09 18:50:15,571 | INFO | AE epoch 5/15 completed | epoch_mse=0.188808
+2026-01-09 18:50:24,509 | INFO | AE epoch 6/15 | step 200 | batch_mse=0.191388
+2026-01-09 18:50:35,873 | INFO | AE epoch 6/15 completed | epoch_mse=0.187371
+2026-01-09 18:50:44,807 | INFO | AE epoch 7/15 | step 200 | batch_mse=0.194217
+2026-01-09 18:50:56,170 | INFO | AE epoch 7/15 completed | epoch_mse=0.186361
+2026-01-09 18:51:05,348 | INFO | AE epoch 8/15 | step 200 | batch_mse=0.192960
+2026-01-09 18:51:16,779 | INFO | AE epoch 8/15 completed | epoch_mse=0.185327
+2026-01-09 18:51:25,328 | INFO | AE epoch 9/15 | step 200 | batch_mse=0.186029
+2026-01-09 18:51:36,628 | INFO | AE epoch 9/15 completed | epoch_mse=0.184593
+2026-01-09 18:51:45,354 | INFO | AE epoch 10/15 | step 200 | batch_mse=0.170511
+2026-01-09 18:51:56,678 | INFO | AE epoch 10/15 completed | epoch_mse=0.184000
+2026-01-09 18:52:05,423 | INFO | AE epoch 11/15 | step 200 | batch_mse=0.187659
+2026-01-09 18:52:16,773 | INFO | AE epoch 11/15 completed | epoch_mse=0.183431
+2026-01-09 18:52:25,408 | INFO | AE epoch 12/15 | step 200 | batch_mse=0.178782
+2026-01-09 18:52:36,707 | INFO | AE epoch 12/15 completed | epoch_mse=0.182600
+2026-01-09 18:52:45,472 | INFO | AE epoch 13/15 | step 200 | batch_mse=0.179442
+2026-01-09 18:52:57,097 | INFO | AE epoch 13/15 completed | epoch_mse=0.182364
+2026-01-09 18:53:05,728 | INFO | AE epoch 14/15 | step 200 | batch_mse=0.193208
+2026-01-09 18:53:17,045 | INFO | AE epoch 14/15 completed | epoch_mse=0.181677
+2026-01-09 18:53:25,937 | INFO | AE epoch 15/15 | step 200 | batch_mse=0.192345
+2026-01-09 18:53:37,357 | INFO | AE epoch 15/15 completed | epoch_mse=0.181423
+2026-01-09 18:53:37,357 | INFO | AE training finished | latent_dim=32 | time=302.5s | final_mse=0.181423
+2026-01-09 18:54:12,579 | INFO | Recon MSE | train=1.803456e-01 | test=1.848911e-01
+2026-01-09 18:54:28,787 | INFO | Saved recon grid: outputs/recon_latent32_seed0.png
+2026-01-09 18:54:46,569 | INFO | Extracted latents: Z.shape=(20000, 32), y.shape=(20000,)
+2026-01-09 18:55:02,859 | INFO | Extracted latents: Z.shape=(5000, 32), y.shape=(5000,)
+2026-01-09 18:55:05,132 | INFO | LogReg test accuracy=0.3772
+2026-01-09 18:55:05,133 | INFO | === RUN END | latent_dim=32 | seed=0 ===
+2026-01-09 18:55:05,135 | INFO | Updated results CSV with 4 rows.
+2026-01-09 18:55:05,135 | INFO | === RUN START | latent_dim=32 | seed=1 ===
+2026-01-09 18:55:05,135 | INFO | Seed set to 1
+2026-01-09 18:55:05,143 | INFO | Training AE | latent_dim=32 | epochs=15 | lr=0.001
+2026-01-09 18:55:13,721 | INFO | AE epoch 1/15 | step 200 | batch_mse=0.275424
+2026-01-09 18:55:25,025 | INFO | AE epoch 1/15 completed | epoch_mse=0.319830
+2026-01-09 18:55:33,997 | INFO | AE epoch 2/15 | step 200 | batch_mse=0.199458
+2026-01-09 18:55:45,384 | INFO | AE epoch 2/15 completed | epoch_mse=0.200219
+2026-01-09 18:55:54,170 | INFO | AE epoch 3/15 | step 200 | batch_mse=0.190371
+2026-01-09 18:56:05,654 | INFO | AE epoch 3/15 completed | epoch_mse=0.193844
+2026-01-09 18:56:14,164 | INFO | AE epoch 4/15 | step 200 | batch_mse=0.190197
+2026-01-09 18:56:25,511 | INFO | AE epoch 4/15 completed | epoch_mse=0.189402
+2026-01-09 18:56:34,301 | INFO | AE epoch 5/15 | step 200 | batch_mse=0.179603
+2026-01-09 18:56:45,658 | INFO | AE epoch 5/15 completed | epoch_mse=0.187484
+2026-01-09 18:56:54,418 | INFO | AE epoch 6/15 | step 200 | batch_mse=0.186214
+2026-01-09 18:57:05,759 | INFO | AE epoch 6/15 completed | epoch_mse=0.185692
+2026-01-09 18:57:14,771 | INFO | AE epoch 7/15 | step 200 | batch_mse=0.189607
+2026-01-09 18:57:26,614 | INFO | AE epoch 7/15 completed | epoch_mse=0.185168
+2026-01-09 18:57:35,291 | INFO | AE epoch 8/15 | step 200 | batch_mse=0.187236
+2026-01-09 18:57:46,634 | INFO | AE epoch 8/15 completed | epoch_mse=0.183728
+2026-01-09 18:57:55,318 | INFO | AE epoch 9/15 | step 200 | batch_mse=0.188226
+2026-01-09 18:58:06,674 | INFO | AE epoch 9/15 completed | epoch_mse=0.183092
+2026-01-09 18:58:15,409 | INFO | AE epoch 10/15 | step 200 | batch_mse=0.173971
+2026-01-09 18:58:26,788 | INFO | AE epoch 10/15 completed | epoch_mse=0.182487
+2026-01-09 18:58:35,426 | INFO | AE epoch 11/15 | step 200 | batch_mse=0.184717
+2026-01-09 18:58:46,784 | INFO | AE epoch 11/15 completed | epoch_mse=0.181824
+2026-01-09 18:58:55,426 | INFO | AE epoch 12/15 | step 200 | batch_mse=0.176963
+2026-01-09 18:59:06,757 | INFO | AE epoch 12/15 completed | epoch_mse=0.181324
+2026-01-09 18:59:15,397 | INFO | AE epoch 13/15 | step 200 | batch_mse=0.196194
+2026-01-09 18:59:26,777 | INFO | AE epoch 13/15 completed | epoch_mse=0.180969
+2026-01-09 18:59:35,475 | INFO | AE epoch 14/15 | step 200 | batch_mse=0.185149
+2026-01-09 18:59:46,845 | INFO | AE epoch 14/15 completed | epoch_mse=0.180482
+2026-01-09 18:59:55,470 | INFO | AE epoch 15/15 | step 200 | batch_mse=0.173697
+2026-01-09 19:00:06,817 | INFO | AE epoch 15/15 completed | epoch_mse=0.180061
+2026-01-09 19:00:06,818 | INFO | AE training finished | latent_dim=32 | time=301.7s | final_mse=0.180061
+2026-01-09 19:00:42,164 | INFO | Recon MSE | train=1.791939e-01 | test=1.840993e-01
+2026-01-09 19:00:58,641 | INFO | Saved recon grid: outputs/recon_latent32_seed1.png
+2026-01-09 19:01:16,461 | INFO | Extracted latents: Z.shape=(20000, 32), y.shape=(20000,)
+2026-01-09 19:01:32,786 | INFO | Extracted latents: Z.shape=(5000, 32), y.shape=(5000,)
+2026-01-09 19:01:35,133 | INFO | LogReg test accuracy=0.3820
+2026-01-09 19:01:35,133 | INFO | === RUN END | latent_dim=32 | seed=1 ===
+2026-01-09 19:01:35,137 | INFO | Updated results CSV with 5 rows.
+2026-01-09 19:01:35,137 | INFO | === RUN START | latent_dim=32 | seed=2 ===
+2026-01-09 19:01:35,137 | INFO | Seed set to 2
+2026-01-09 19:01:35,145 | INFO | Training AE | latent_dim=32 | epochs=15 | lr=0.001
+2026-01-09 19:01:43,985 | INFO | AE epoch 1/15 | step 200 | batch_mse=0.273898
+2026-01-09 19:01:55,371 | INFO | AE epoch 1/15 completed | epoch_mse=0.317617
+2026-01-09 19:02:03,976 | INFO | AE epoch 2/15 | step 200 | batch_mse=0.197311
+2026-01-09 19:02:15,325 | INFO | AE epoch 2/15 completed | epoch_mse=0.200748
+2026-01-09 19:02:23,990 | INFO | AE epoch 3/15 | step 200 | batch_mse=0.187529
+2026-01-09 19:02:35,376 | INFO | AE epoch 3/15 completed | epoch_mse=0.195106
+2026-01-09 19:02:44,062 | INFO | AE epoch 4/15 | step 200 | batch_mse=0.190397
+2026-01-09 19:02:55,423 | INFO | AE epoch 4/15 completed | epoch_mse=0.190673
+2026-01-09 19:03:04,141 | INFO | AE epoch 5/15 | step 200 | batch_mse=0.186442
+2026-01-09 19:03:15,533 | INFO | AE epoch 5/15 completed | epoch_mse=0.188113
+2026-01-09 19:03:24,240 | INFO | AE epoch 6/15 | step 200 | batch_mse=0.180069
+2026-01-09 19:03:35,613 | INFO | AE epoch 6/15 completed | epoch_mse=0.186905
+2026-01-09 19:03:44,183 | INFO | AE epoch 7/15 | step 200 | batch_mse=0.203093
+2026-01-09 19:03:55,495 | INFO | AE epoch 7/15 completed | epoch_mse=0.185417
+2026-01-09 19:04:04,318 | INFO | AE epoch 8/15 | step 200 | batch_mse=0.190251
+2026-01-09 19:04:15,836 | INFO | AE epoch 8/15 completed | epoch_mse=0.184370
+2026-01-09 19:04:24,485 | INFO | AE epoch 9/15 | step 200 | batch_mse=0.177767
+2026-01-09 19:04:35,863 | INFO | AE epoch 9/15 completed | epoch_mse=0.183796
+2026-01-09 19:04:44,552 | INFO | AE epoch 10/15 | step 200 | batch_mse=0.188264
+2026-01-09 19:04:55,878 | INFO | AE epoch 10/15 completed | epoch_mse=0.182823
+2026-01-09 19:05:04,537 | INFO | AE epoch 11/15 | step 200 | batch_mse=0.176250
+2026-01-09 19:05:15,861 | INFO | AE epoch 11/15 completed | epoch_mse=0.182249
+2026-01-09 19:05:24,520 | INFO | AE epoch 12/15 | step 200 | batch_mse=0.193089
+2026-01-09 19:05:35,889 | INFO | AE epoch 12/15 completed | epoch_mse=0.181936
+2026-01-09 19:05:44,490 | INFO | AE epoch 13/15 | step 200 | batch_mse=0.192414
+2026-01-09 19:05:55,826 | INFO | AE epoch 13/15 completed | epoch_mse=0.181132
+2026-01-09 19:06:04,783 | INFO | AE epoch 14/15 | step 200 | batch_mse=0.180164
+2026-01-09 19:06:16,333 | INFO | AE epoch 14/15 completed | epoch_mse=0.180870
+2026-01-09 19:06:25,637 | INFO | AE epoch 15/15 | step 200 | batch_mse=0.177095
+2026-01-09 19:06:37,029 | INFO | AE epoch 15/15 completed | epoch_mse=0.180325
+2026-01-09 19:06:37,029 | INFO | AE training finished | latent_dim=32 | time=301.9s | final_mse=0.180325
+2026-01-09 19:07:12,406 | INFO | Recon MSE | train=1.792038e-01 | test=1.836951e-01
+2026-01-09 19:07:23,772 | INFO | Saved recon grid: outputs/recon_latent32_seed2.png
+2026-01-09 19:07:41,531 | INFO | Extracted latents: Z.shape=(20000, 32), y.shape=(20000,)
+2026-01-09 19:07:57,812 | INFO | Extracted latents: Z.shape=(5000, 32), y.shape=(5000,)
+2026-01-09 19:08:00,153 | INFO | LogReg test accuracy=0.3768
+2026-01-09 19:08:00,154 | INFO | === RUN END | latent_dim=32 | seed=2 ===
+2026-01-09 19:08:00,156 | INFO | Updated results CSV with 6 rows.
+2026-01-09 19:08:00,156 | INFO | === RUN START | latent_dim=64 | seed=0 ===
+2026-01-09 19:08:00,156 | INFO | Seed set to 0
+2026-01-09 19:08:00,165 | INFO | Training AE | latent_dim=64 | epochs=15 | lr=0.001
+2026-01-09 19:08:09,073 | INFO | AE epoch 1/15 | step 200 | batch_mse=0.241371
+2026-01-09 19:08:20,743 | INFO | AE epoch 1/15 completed | epoch_mse=0.301295
+2026-01-09 19:08:29,305 | INFO | AE epoch 2/15 | step 200 | batch_mse=0.148858
+2026-01-09 19:08:40,657 | INFO | AE epoch 2/15 completed | epoch_mse=0.153171
+2026-01-09 19:08:49,382 | INFO | AE epoch 3/15 | step 200 | batch_mse=0.130838
+2026-01-09 19:09:00,784 | INFO | AE epoch 3/15 completed | epoch_mse=0.133299
+2026-01-09 19:09:09,549 | INFO | AE epoch 4/15 | step 200 | batch_mse=0.130203
+2026-01-09 19:09:20,945 | INFO | AE epoch 4/15 completed | epoch_mse=0.128860
+2026-01-09 19:09:29,648 | INFO | AE epoch 5/15 | step 200 | batch_mse=0.137135
+2026-01-09 19:09:41,036 | INFO | AE epoch 5/15 completed | epoch_mse=0.126872
+2026-01-09 19:09:49,786 | INFO | AE epoch 6/15 | step 200 | batch_mse=0.130344
+2026-01-09 19:10:01,149 | INFO | AE epoch 6/15 completed | epoch_mse=0.125750
+2026-01-09 19:10:09,835 | INFO | AE epoch 7/15 | step 200 | batch_mse=0.132200
+2026-01-09 19:10:21,191 | INFO | AE epoch 7/15 completed | epoch_mse=0.124396
+2026-01-09 19:10:29,900 | INFO | AE epoch 8/15 | step 200 | batch_mse=0.123975
+2026-01-09 19:10:41,296 | INFO | AE epoch 8/15 completed | epoch_mse=0.123776
+2026-01-09 19:10:50,228 | INFO | AE epoch 9/15 | step 200 | batch_mse=0.122896
+2026-01-09 19:11:01,620 | INFO | AE epoch 9/15 completed | epoch_mse=0.122794
+2026-01-09 19:11:10,387 | INFO | AE epoch 10/15 | step 200 | batch_mse=0.115410
+2026-01-09 19:11:21,793 | INFO | AE epoch 10/15 completed | epoch_mse=0.122203
+2026-01-09 19:11:30,586 | INFO | AE epoch 11/15 | step 200 | batch_mse=0.131600
+2026-01-09 19:11:42,000 | INFO | AE epoch 11/15 completed | epoch_mse=0.121668
+2026-01-09 19:11:51,018 | INFO | AE epoch 12/15 | step 200 | batch_mse=0.126980
+2026-01-09 19:12:02,388 | INFO | AE epoch 12/15 completed | epoch_mse=0.121452
+2026-01-09 19:12:10,979 | INFO | AE epoch 13/15 | step 200 | batch_mse=0.117513
+2026-01-09 19:12:22,362 | INFO | AE epoch 13/15 completed | epoch_mse=0.120591
+2026-01-09 19:12:31,084 | INFO | AE epoch 14/15 | step 200 | batch_mse=0.114351
+2026-01-09 19:12:42,442 | INFO | AE epoch 14/15 completed | epoch_mse=0.120355
+2026-01-09 19:12:51,059 | INFO | AE epoch 15/15 | step 200 | batch_mse=0.117766
+2026-01-09 19:13:02,406 | INFO | AE epoch 15/15 completed | epoch_mse=0.120003
+2026-01-09 19:13:02,407 | INFO | AE training finished | latent_dim=64 | time=302.2s | final_mse=0.120003
+2026-01-09 19:13:38,083 | INFO | Recon MSE | train=1.188625e-01 | test=1.215778e-01
+2026-01-09 19:13:49,283 | INFO | Saved recon grid: outputs/recon_latent64_seed0.png
+2026-01-09 19:14:06,995 | INFO | Extracted latents: Z.shape=(20000, 64), y.shape=(20000,)
+2026-01-09 19:14:23,133 | INFO | Extracted latents: Z.shape=(5000, 64), y.shape=(5000,)
+2026-01-09 19:14:25,514 | INFO | LogReg test accuracy=0.3796
+2026-01-09 19:14:25,514 | INFO | === RUN END | latent_dim=64 | seed=0 ===
+2026-01-09 19:14:25,517 | INFO | Updated results CSV with 7 rows.
+2026-01-09 19:14:25,517 | INFO | === RUN START | latent_dim=64 | seed=1 ===
+2026-01-09 19:14:25,519 | INFO | Seed set to 1
+2026-01-09 19:14:25,528 | INFO | Training AE | latent_dim=64 | epochs=15 | lr=0.001
+2026-01-09 19:14:34,105 | INFO | AE epoch 1/15 | step 200 | batch_mse=0.237451
+2026-01-09 19:14:45,452 | INFO | AE epoch 1/15 completed | epoch_mse=0.311793
+2026-01-09 19:14:54,331 | INFO | AE epoch 2/15 | step 200 | batch_mse=0.141609
+2026-01-09 19:15:05,796 | INFO | AE epoch 2/15 completed | epoch_mse=0.149642
+2026-01-09 19:15:14,380 | INFO | AE epoch 3/15 | step 200 | batch_mse=0.128643
+2026-01-09 19:15:25,726 | INFO | AE epoch 3/15 completed | epoch_mse=0.132109
+2026-01-09 19:15:34,246 | INFO | AE epoch 4/15 | step 200 | batch_mse=0.127450
+2026-01-09 19:15:45,608 | INFO | AE epoch 4/15 completed | epoch_mse=0.128627
+2026-01-09 19:15:54,242 | INFO | AE epoch 5/15 | step 200 | batch_mse=0.132355
+2026-01-09 19:16:05,619 | INFO | AE epoch 5/15 completed | epoch_mse=0.126496
+2026-01-09 19:16:14,812 | INFO | AE epoch 6/15 | step 200 | batch_mse=0.131449
+2026-01-09 19:16:26,323 | INFO | AE epoch 6/15 completed | epoch_mse=0.125161
+2026-01-09 19:16:35,043 | INFO | AE epoch 7/15 | step 200 | batch_mse=0.132556
+2026-01-09 19:16:46,458 | INFO | AE epoch 7/15 completed | epoch_mse=0.124139
+2026-01-09 19:16:55,161 | INFO | AE epoch 8/15 | step 200 | batch_mse=0.126764
+2026-01-09 19:17:06,549 | INFO | AE epoch 8/15 completed | epoch_mse=0.123185
+2026-01-09 19:17:15,381 | INFO | AE epoch 9/15 | step 200 | batch_mse=0.121013
+2026-01-09 19:17:26,782 | INFO | AE epoch 9/15 completed | epoch_mse=0.122542
+2026-01-09 19:17:35,413 | INFO | AE epoch 10/15 | step 200 | batch_mse=0.128784
+2026-01-09 19:17:46,795 | INFO | AE epoch 10/15 completed | epoch_mse=0.121707
+2026-01-09 19:17:55,516 | INFO | AE epoch 11/15 | step 200 | batch_mse=0.119436
+2026-01-09 19:18:06,892 | INFO | AE epoch 11/15 completed | epoch_mse=0.121284
+2026-01-09 19:18:15,608 | INFO | AE epoch 12/15 | step 200 | batch_mse=0.118523
+2026-01-09 19:18:27,000 | INFO | AE epoch 12/15 completed | epoch_mse=0.120761
+2026-01-09 19:18:35,610 | INFO | AE epoch 13/15 | step 200 | batch_mse=0.123059
+2026-01-09 19:18:47,008 | INFO | AE epoch 13/15 completed | epoch_mse=0.120444
+2026-01-09 19:18:55,856 | INFO | AE epoch 14/15 | step 200 | batch_mse=0.115435
+2026-01-09 19:19:07,277 | INFO | AE epoch 14/15 completed | epoch_mse=0.119766
+2026-01-09 19:19:16,282 | INFO | AE epoch 15/15 | step 200 | batch_mse=0.109801
+2026-01-09 19:19:27,681 | INFO | AE epoch 15/15 completed | epoch_mse=0.119499
+2026-01-09 19:19:27,682 | INFO | AE training finished | latent_dim=64 | time=302.2s | final_mse=0.119499
+2026-01-09 19:20:03,104 | INFO | Recon MSE | train=1.188285e-01 | test=1.216940e-01
+2026-01-09 19:20:19,381 | INFO | Saved recon grid: outputs/recon_latent64_seed1.png
+2026-01-09 19:20:37,127 | INFO | Extracted latents: Z.shape=(20000, 64), y.shape=(20000,)
+2026-01-09 19:20:53,282 | INFO | Extracted latents: Z.shape=(5000, 64), y.shape=(5000,)
+2026-01-09 19:20:55,689 | INFO | LogReg test accuracy=0.3832
+2026-01-09 19:20:55,689 | INFO | === RUN END | latent_dim=64 | seed=1 ===
+2026-01-09 19:20:55,691 | INFO | Updated results CSV with 8 rows.
+2026-01-09 19:20:55,691 | INFO | === RUN START | latent_dim=64 | seed=2 ===
+2026-01-09 19:20:55,692 | INFO | Seed set to 2
+2026-01-09 19:20:55,699 | INFO | Training AE | latent_dim=64 | epochs=15 | lr=0.001
+2026-01-09 19:21:04,570 | INFO | AE epoch 1/15 | step 200 | batch_mse=0.232167
+2026-01-09 19:21:15,952 | INFO | AE epoch 1/15 completed | epoch_mse=0.297234
+2026-01-09 19:21:24,766 | INFO | AE epoch 2/15 | step 200 | batch_mse=0.160050
+2026-01-09 19:21:36,139 | INFO | AE epoch 2/15 completed | epoch_mse=0.151203
+2026-01-09 19:21:44,878 | INFO | AE epoch 3/15 | step 200 | batch_mse=0.132733
+2026-01-09 19:21:56,350 | INFO | AE epoch 3/15 completed | epoch_mse=0.131635
+2026-01-09 19:22:05,045 | INFO | AE epoch 4/15 | step 200 | batch_mse=0.118079
+2026-01-09 19:22:16,407 | INFO | AE epoch 4/15 completed | epoch_mse=0.128158
+2026-01-09 19:22:24,906 | INFO | AE epoch 5/15 | step 200 | batch_mse=0.136819
+2026-01-09 19:22:36,231 | INFO | AE epoch 5/15 completed | epoch_mse=0.126212
+2026-01-09 19:22:44,854 | INFO | AE epoch 6/15 | step 200 | batch_mse=0.116765
+2026-01-09 19:22:56,187 | INFO | AE epoch 6/15 completed | epoch_mse=0.125075
+2026-01-09 19:23:04,657 | INFO | AE epoch 7/15 | step 200 | batch_mse=0.124942
+2026-01-09 19:23:15,986 | INFO | AE epoch 7/15 completed | epoch_mse=0.124175
+2026-01-09 19:23:24,482 | INFO | AE epoch 8/15 | step 200 | batch_mse=0.123841
+2026-01-09 19:23:35,821 | INFO | AE epoch 8/15 completed | epoch_mse=0.123586
+2026-01-09 19:23:44,399 | INFO | AE epoch 9/15 | step 200 | batch_mse=0.117617
+2026-01-09 19:23:55,727 | INFO | AE epoch 9/15 completed | epoch_mse=0.122347
+2026-01-09 19:24:04,672 | INFO | AE epoch 10/15 | step 200 | batch_mse=0.129537
+2026-01-09 19:24:16,007 | INFO | AE epoch 10/15 completed | epoch_mse=0.121983
+2026-01-09 19:24:24,869 | INFO | AE epoch 11/15 | step 200 | batch_mse=0.127044
+2026-01-09 19:24:36,203 | INFO | AE epoch 11/15 completed | epoch_mse=0.121425
+2026-01-09 19:24:45,284 | INFO | AE epoch 12/15 | step 200 | batch_mse=0.122765
+2026-01-09 19:24:56,622 | INFO | AE epoch 12/15 completed | epoch_mse=0.120863
+2026-01-09 19:25:05,174 | INFO | AE epoch 13/15 | step 200 | batch_mse=0.115102
+2026-01-09 19:25:16,507 | INFO | AE epoch 13/15 completed | epoch_mse=0.120538
+2026-01-09 19:25:25,049 | INFO | AE epoch 14/15 | step 200 | batch_mse=0.112263
+2026-01-09 19:25:36,384 | INFO | AE epoch 14/15 completed | epoch_mse=0.120078
+2026-01-09 19:25:44,926 | INFO | AE epoch 15/15 | step 200 | batch_mse=0.113246
+2026-01-09 19:25:56,258 | INFO | AE epoch 15/15 completed | epoch_mse=0.120017
+2026-01-09 19:25:56,259 | INFO | AE training finished | latent_dim=64 | time=300.6s | final_mse=0.120017
+2026-01-09 19:26:31,541 | INFO | Recon MSE | train=1.191447e-01 | test=1.218800e-01
+2026-01-09 19:26:42,893 | INFO | Saved recon grid: outputs/recon_latent64_seed2.png
+2026-01-09 19:27:00,604 | INFO | Extracted latents: Z.shape=(20000, 64), y.shape=(20000,)
+2026-01-09 19:27:16,878 | INFO | Extracted latents: Z.shape=(5000, 64), y.shape=(5000,)
+2026-01-09 19:27:19,211 | INFO | LogReg test accuracy=0.3986
+2026-01-09 19:27:19,211 | INFO | === RUN END | latent_dim=64 | seed=2 ===
+2026-01-09 19:27:19,214 | INFO | Updated results CSV with 9 rows.
+2026-01-09 19:27:19,214 | INFO | === RUN START | latent_dim=128 | seed=0 ===
+2026-01-09 19:27:19,215 | INFO | Seed set to 0
+2026-01-09 19:27:19,224 | INFO | Training AE | latent_dim=128 | epochs=15 | lr=0.001
+2026-01-09 19:27:28,104 | INFO | AE epoch 1/15 | step 200 | batch_mse=0.228799
+2026-01-09 19:27:39,619 | INFO | AE epoch 1/15 completed | epoch_mse=0.289765
+2026-01-09 19:27:48,276 | INFO | AE epoch 2/15 | step 200 | batch_mse=0.134799
+2026-01-09 19:27:59,675 | INFO | AE epoch 2/15 completed | epoch_mse=0.134962
+2026-01-09 19:28:08,487 | INFO | AE epoch 3/15 | step 200 | batch_mse=0.101035
+2026-01-09 19:28:19,882 | INFO | AE epoch 3/15 completed | epoch_mse=0.102744
+2026-01-09 19:28:28,775 | INFO | AE epoch 4/15 | step 200 | batch_mse=0.092836
+2026-01-09 19:28:40,187 | INFO | AE epoch 4/15 completed | epoch_mse=0.089194
+2026-01-09 19:28:49,009 | INFO | AE epoch 5/15 | step 200 | batch_mse=0.075700
+2026-01-09 19:29:00,423 | INFO | AE epoch 5/15 completed | epoch_mse=0.082188
+2026-01-09 19:29:09,150 | INFO | AE epoch 6/15 | step 200 | batch_mse=0.079689
+2026-01-09 19:29:20,557 | INFO | AE epoch 6/15 completed | epoch_mse=0.079065
+2026-01-09 19:29:29,250 | INFO | AE epoch 7/15 | step 200 | batch_mse=0.079743
+2026-01-09 19:29:40,684 | INFO | AE epoch 7/15 completed | epoch_mse=0.077459
+2026-01-09 19:29:49,372 | INFO | AE epoch 8/15 | step 200 | batch_mse=0.076232
+2026-01-09 19:30:00,783 | INFO | AE epoch 8/15 completed | epoch_mse=0.076566
+2026-01-09 19:30:09,480 | INFO | AE epoch 9/15 | step 200 | batch_mse=0.082939
+2026-01-09 19:30:20,881 | INFO | AE epoch 9/15 completed | epoch_mse=0.075591
+2026-01-09 19:30:29,768 | INFO | AE epoch 10/15 | step 200 | batch_mse=0.077470
+2026-01-09 19:30:41,278 | INFO | AE epoch 10/15 completed | epoch_mse=0.075098
+2026-01-09 19:30:50,027 | INFO | AE epoch 11/15 | step 200 | batch_mse=0.075813
+2026-01-09 19:31:01,447 | INFO | AE epoch 11/15 completed | epoch_mse=0.074525
+2026-01-09 19:31:10,224 | INFO | AE epoch 12/15 | step 200 | batch_mse=0.073844
+2026-01-09 19:31:21,621 | INFO | AE epoch 12/15 completed | epoch_mse=0.074241
+2026-01-09 19:31:30,386 | INFO | AE epoch 13/15 | step 200 | batch_mse=0.079529
+2026-01-09 19:31:41,804 | INFO | AE epoch 13/15 completed | epoch_mse=0.073552
+2026-01-09 19:31:50,595 | INFO | AE epoch 14/15 | step 200 | batch_mse=0.072008
+2026-01-09 19:32:02,029 | INFO | AE epoch 14/15 completed | epoch_mse=0.073286
+2026-01-09 19:32:10,850 | INFO | AE epoch 15/15 | step 200 | batch_mse=0.071603
+2026-01-09 19:32:22,303 | INFO | AE epoch 15/15 completed | epoch_mse=0.072925
+2026-01-09 19:32:22,303 | INFO | AE training finished | latent_dim=128 | time=303.1s | final_mse=0.072925
+2026-01-09 19:32:57,825 | INFO | Recon MSE | train=7.269321e-02 | test=7.438284e-02
+2026-01-09 19:33:14,195 | INFO | Saved recon grid: outputs/recon_latent128_seed0.png
+2026-01-09 19:33:31,963 | INFO | Extracted latents: Z.shape=(20000, 128), y.shape=(20000,)
+2026-01-09 19:33:48,288 | INFO | Extracted latents: Z.shape=(5000, 128), y.shape=(5000,)
+2026-01-09 19:33:50,910 | INFO | LogReg test accuracy=0.3952
+2026-01-09 19:33:50,911 | INFO | === RUN END | latent_dim=128 | seed=0 ===
+2026-01-09 19:33:50,914 | INFO | Updated results CSV with 10 rows.
+2026-01-09 19:33:50,914 | INFO | === RUN START | latent_dim=128 | seed=1 ===
+2026-01-09 19:33:50,914 | INFO | Seed set to 1
+2026-01-09 19:33:50,923 | INFO | Training AE | latent_dim=128 | epochs=15 | lr=0.001
+2026-01-09 19:33:59,805 | INFO | AE epoch 1/15 | step 200 | batch_mse=0.263150
+2026-01-09 19:34:11,203 | INFO | AE epoch 1/15 completed | epoch_mse=0.284943
+2026-01-09 19:34:19,975 | INFO | AE epoch 2/15 | step 200 | batch_mse=0.124377
+2026-01-09 19:34:31,501 | INFO | AE epoch 2/15 completed | epoch_mse=0.133955
+2026-01-09 19:34:40,333 | INFO | AE epoch 3/15 | step 200 | batch_mse=0.099190
+2026-01-09 19:34:51,770 | INFO | AE epoch 3/15 completed | epoch_mse=0.100842
+2026-01-09 19:35:00,571 | INFO | AE epoch 4/15 | step 200 | batch_mse=0.084569
+2026-01-09 19:35:12,021 | INFO | AE epoch 4/15 completed | epoch_mse=0.087551
+2026-01-09 19:35:20,771 | INFO | AE epoch 5/15 | step 200 | batch_mse=0.080276
+2026-01-09 19:35:32,216 | INFO | AE epoch 5/15 completed | epoch_mse=0.081604
+2026-01-09 19:35:41,009 | INFO | AE epoch 6/15 | step 200 | batch_mse=0.076692
+2026-01-09 19:35:52,439 | INFO | AE epoch 6/15 completed | epoch_mse=0.078766
+2026-01-09 19:36:01,224 | INFO | AE epoch 7/15 | step 200 | batch_mse=0.081550
+2026-01-09 19:36:12,627 | INFO | AE epoch 7/15 completed | epoch_mse=0.077331
+2026-01-09 19:36:21,474 | INFO | AE epoch 8/15 | step 200 | batch_mse=0.079751
+2026-01-09 19:36:32,897 | INFO | AE epoch 8/15 completed | epoch_mse=0.076112
+2026-01-09 19:36:42,033 | INFO | AE epoch 9/15 | step 200 | batch_mse=0.074929
+2026-01-09 19:36:53,431 | INFO | AE epoch 9/15 completed | epoch_mse=0.075788
+2026-01-09 19:37:02,224 | INFO | AE epoch 10/15 | step 200 | batch_mse=0.076128
+2026-01-09 19:37:13,653 | INFO | AE epoch 10/15 completed | epoch_mse=0.074596
+2026-01-09 19:37:22,432 | INFO | AE epoch 11/15 | step 200 | batch_mse=0.071029
+2026-01-09 19:37:33,874 | INFO | AE epoch 11/15 completed | epoch_mse=0.074247
+2026-01-09 19:37:42,560 | INFO | AE epoch 12/15 | step 200 | batch_mse=0.070928
+2026-01-09 19:37:53,969 | INFO | AE epoch 12/15 completed | epoch_mse=0.073716
+2026-01-09 19:38:02,653 | INFO | AE epoch 13/15 | step 200 | batch_mse=0.075721
+2026-01-09 19:38:14,048 | INFO | AE epoch 13/15 completed | epoch_mse=0.073491
+2026-01-09 19:38:22,642 | INFO | AE epoch 14/15 | step 200 | batch_mse=0.073702
+2026-01-09 19:38:34,021 | INFO | AE epoch 14/15 completed | epoch_mse=0.072943
+2026-01-09 19:38:42,936 | INFO | AE epoch 15/15 | step 200 | batch_mse=0.069911
+2026-01-09 19:38:54,328 | INFO | AE epoch 15/15 completed | epoch_mse=0.072705
+2026-01-09 19:38:54,328 | INFO | AE training finished | latent_dim=128 | time=303.4s | final_mse=0.072705
+2026-01-09 19:39:30,196 | INFO | Recon MSE | train=7.226410e-02 | test=7.398146e-02
+2026-01-09 19:39:46,421 | INFO | Saved recon grid: outputs/recon_latent128_seed1.png
+2026-01-09 19:40:04,298 | INFO | Extracted latents: Z.shape=(20000, 128), y.shape=(20000,)
+2026-01-09 19:40:20,480 | INFO | Extracted latents: Z.shape=(5000, 128), y.shape=(5000,)
+2026-01-09 19:40:23,113 | INFO | LogReg test accuracy=0.3938
+2026-01-09 19:40:23,113 | INFO | === RUN END | latent_dim=128 | seed=1 ===
+2026-01-09 19:40:23,115 | INFO | Updated results CSV with 11 rows.
+2026-01-09 19:40:23,116 | INFO | === RUN START | latent_dim=128 | seed=2 ===
+2026-01-09 19:40:23,116 | INFO | Seed set to 2
+2026-01-09 19:40:23,125 | INFO | Training AE | latent_dim=128 | epochs=15 | lr=0.001
+2026-01-09 19:40:31,747 | INFO | AE epoch 1/15 | step 200 | batch_mse=0.225217
+2026-01-09 19:40:43,164 | INFO | AE epoch 1/15 completed | epoch_mse=0.288299
+2026-01-09 19:40:51,744 | INFO | AE epoch 2/15 | step 200 | batch_mse=0.123485
+2026-01-09 19:41:03,157 | INFO | AE epoch 2/15 completed | epoch_mse=0.133544
+2026-01-09 19:41:11,789 | INFO | AE epoch 3/15 | step 200 | batch_mse=0.096159
+2026-01-09 19:41:23,230 | INFO | AE epoch 3/15 completed | epoch_mse=0.101112
+2026-01-09 19:41:31,865 | INFO | AE epoch 4/15 | step 200 | batch_mse=0.086800
+2026-01-09 19:41:43,262 | INFO | AE epoch 4/15 completed | epoch_mse=0.088085
+2026-01-09 19:41:51,856 | INFO | AE epoch 5/15 | step 200 | batch_mse=0.086926
+2026-01-09 19:42:03,265 | INFO | AE epoch 5/15 completed | epoch_mse=0.081959
+2026-01-09 19:42:11,969 | INFO | AE epoch 6/15 | step 200 | batch_mse=0.085597
+2026-01-09 19:42:23,380 | INFO | AE epoch 6/15 completed | epoch_mse=0.079063
+2026-01-09 19:42:31,988 | INFO | AE epoch 7/15 | step 200 | batch_mse=0.082249
+2026-01-09 19:42:43,386 | INFO | AE epoch 7/15 completed | epoch_mse=0.077202
+2026-01-09 19:42:52,227 | INFO | AE epoch 8/15 | step 200 | batch_mse=0.082136
+2026-01-09 19:43:03,666 | INFO | AE epoch 8/15 completed | epoch_mse=0.076416
+2026-01-09 19:43:12,472 | INFO | AE epoch 9/15 | step 200 | batch_mse=0.073686
+2026-01-09 19:43:23,886 | INFO | AE epoch 9/15 completed | epoch_mse=0.075452
+2026-01-09 19:43:32,638 | INFO | AE epoch 10/15 | step 200 | batch_mse=0.072327
+2026-01-09 19:43:44,066 | INFO | AE epoch 10/15 completed | epoch_mse=0.075432
+2026-01-09 19:43:52,821 | INFO | AE epoch 11/15 | step 200 | batch_mse=0.073805
+2026-01-09 19:44:04,268 | INFO | AE epoch 11/15 completed | epoch_mse=0.074060
+2026-01-09 19:44:13,047 | INFO | AE epoch 12/15 | step 200 | batch_mse=0.070190
+2026-01-09 19:44:24,432 | INFO | AE epoch 12/15 completed | epoch_mse=0.073692
+2026-01-09 19:44:33,346 | INFO | AE epoch 13/15 | step 200 | batch_mse=0.069548
+2026-01-09 19:44:44,790 | INFO | AE epoch 13/15 completed | epoch_mse=0.073353
+2026-01-09 19:44:53,847 | INFO | AE epoch 14/15 | step 200 | batch_mse=0.073355
+2026-01-09 19:45:05,305 | INFO | AE epoch 14/15 completed | epoch_mse=0.073030
+2026-01-09 19:45:13,904 | INFO | AE epoch 15/15 | step 200 | batch_mse=0.074526
+2026-01-09 19:45:25,271 | INFO | AE epoch 15/15 completed | epoch_mse=0.072631
+2026-01-09 19:45:25,272 | INFO | AE training finished | latent_dim=128 | time=302.1s | final_mse=0.072631
+2026-01-09 19:46:00,394 | INFO | Recon MSE | train=7.180952e-02 | test=7.344511e-02
+2026-01-09 19:46:16,656 | INFO | Saved recon grid: outputs/recon_latent128_seed2.png
+2026-01-09 19:46:34,399 | INFO | Extracted latents: Z.shape=(20000, 128), y.shape=(20000,)
+2026-01-09 19:46:50,634 | INFO | Extracted latents: Z.shape=(5000, 128), y.shape=(5000,)
+2026-01-09 19:46:53,264 | INFO | LogReg test accuracy=0.3944
+2026-01-09 19:46:53,264 | INFO | === RUN END | latent_dim=128 | seed=2 ===
+2026-01-09 19:46:53,267 | INFO | Updated results CSV with 12 rows.
+2026-01-09 19:46:53,267 | INFO | === RUN START | latent_dim=256 | seed=0 ===
+2026-01-09 19:46:53,268 | INFO | Seed set to 0
+2026-01-09 19:46:53,278 | INFO | Training AE | latent_dim=256 | epochs=15 | lr=0.001
+2026-01-09 19:47:02,244 | INFO | AE epoch 1/15 | step 200 | batch_mse=0.222666
+2026-01-09 19:47:13,865 | INFO | AE epoch 1/15 completed | epoch_mse=0.281001
+2026-01-09 19:47:22,589 | INFO | AE epoch 2/15 | step 200 | batch_mse=0.117618
+2026-01-09 19:47:34,074 | INFO | AE epoch 2/15 completed | epoch_mse=0.120829
+2026-01-09 19:47:42,955 | INFO | AE epoch 3/15 | step 200 | batch_mse=0.088315
+2026-01-09 19:47:54,507 | INFO | AE epoch 3/15 completed | epoch_mse=0.087856
+2026-01-09 19:48:03,260 | INFO | AE epoch 4/15 | step 200 | batch_mse=0.073855
+2026-01-09 19:48:14,782 | INFO | AE epoch 4/15 completed | epoch_mse=0.073654
+2026-01-09 19:48:23,631 | INFO | AE epoch 5/15 | step 200 | batch_mse=0.070972
+2026-01-09 19:48:35,116 | INFO | AE epoch 5/15 completed | epoch_mse=0.064863
+2026-01-09 19:48:43,918 | INFO | AE epoch 6/15 | step 200 | batch_mse=0.061225
+2026-01-09 19:48:55,450 | INFO | AE epoch 6/15 completed | epoch_mse=0.059084
+2026-01-09 19:49:04,436 | INFO | AE epoch 7/15 | step 200 | batch_mse=0.054133
+2026-01-09 19:49:15,994 | INFO | AE epoch 7/15 completed | epoch_mse=0.054541
+2026-01-09 19:49:24,828 | INFO | AE epoch 8/15 | step 200 | batch_mse=0.050071
+2026-01-09 19:49:36,359 | INFO | AE epoch 8/15 completed | epoch_mse=0.050899
+2026-01-09 19:49:45,064 | INFO | AE epoch 9/15 | step 200 | batch_mse=0.047952
+2026-01-09 19:49:56,518 | INFO | AE epoch 9/15 completed | epoch_mse=0.048447
+2026-01-09 19:50:05,205 | INFO | AE epoch 10/15 | step 200 | batch_mse=0.045521
+2026-01-09 19:50:16,667 | INFO | AE epoch 10/15 completed | epoch_mse=0.046255
+2026-01-09 19:50:25,264 | INFO | AE epoch 11/15 | step 200 | batch_mse=0.043801
+2026-01-09 19:50:36,721 | INFO | AE epoch 11/15 completed | epoch_mse=0.044483
+2026-01-09 19:50:45,427 | INFO | AE epoch 12/15 | step 200 | batch_mse=0.046801
+2026-01-09 19:50:56,887 | INFO | AE epoch 12/15 completed | epoch_mse=0.042941
+2026-01-09 19:51:05,620 | INFO | AE epoch 13/15 | step 200 | batch_mse=0.044315
+2026-01-09 19:51:17,072 | INFO | AE epoch 13/15 completed | epoch_mse=0.041905
+2026-01-09 19:51:25,816 | INFO | AE epoch 14/15 | step 200 | batch_mse=0.041047
+2026-01-09 19:51:37,318 | INFO | AE epoch 14/15 completed | epoch_mse=0.041725
+2026-01-09 19:51:46,648 | INFO | AE epoch 15/15 | step 200 | batch_mse=0.038379
+2026-01-09 19:51:58,163 | INFO | AE epoch 15/15 completed | epoch_mse=0.040396
+2026-01-09 19:51:58,164 | INFO | AE training finished | latent_dim=256 | time=304.9s | final_mse=0.040396
+2026-01-09 19:52:33,779 | INFO | Recon MSE | train=4.032692e-02 | test=4.122859e-02
+2026-01-09 19:52:45,269 | INFO | Saved recon grid: outputs/recon_latent256_seed0.png
+2026-01-09 19:53:03,063 | INFO | Extracted latents: Z.shape=(20000, 256), y.shape=(20000,)
+2026-01-09 19:53:19,256 | INFO | Extracted latents: Z.shape=(5000, 256), y.shape=(5000,)
+2026-01-09 19:53:23,960 | INFO | LogReg test accuracy=0.4200
+2026-01-09 19:53:23,960 | INFO | === RUN END | latent_dim=256 | seed=0 ===
+2026-01-09 19:53:23,963 | INFO | Updated results CSV with 13 rows.
+2026-01-09 19:53:23,963 | INFO | === RUN START | latent_dim=256 | seed=1 ===
+2026-01-09 19:53:23,964 | INFO | Seed set to 1
+2026-01-09 19:53:23,974 | INFO | Training AE | latent_dim=256 | epochs=15 | lr=0.001
+2026-01-09 19:53:32,971 | INFO | AE epoch 1/15 | step 200 | batch_mse=0.223183
+2026-01-09 19:53:44,528 | INFO | AE epoch 1/15 completed | epoch_mse=0.290448
+2026-01-09 19:53:53,218 | INFO | AE epoch 2/15 | step 200 | batch_mse=0.123265
+2026-01-09 19:54:04,690 | INFO | AE epoch 2/15 completed | epoch_mse=0.124281
+2026-01-09 19:54:13,980 | INFO | AE epoch 3/15 | step 200 | batch_mse=0.100011
+2026-01-09 19:54:25,495 | INFO | AE epoch 3/15 completed | epoch_mse=0.090464
+2026-01-09 19:54:34,439 | INFO | AE epoch 4/15 | step 200 | batch_mse=0.071240
+2026-01-09 19:54:46,032 | INFO | AE epoch 4/15 completed | epoch_mse=0.075756
+2026-01-09 19:54:54,846 | INFO | AE epoch 5/15 | step 200 | batch_mse=0.067355
+2026-01-09 19:55:06,371 | INFO | AE epoch 5/15 completed | epoch_mse=0.066690
+2026-01-09 19:55:15,316 | INFO | AE epoch 6/15 | step 200 | batch_mse=0.059447
+2026-01-09 19:55:26,825 | INFO | AE epoch 6/15 completed | epoch_mse=0.060340
+2026-01-09 19:55:35,754 | INFO | AE epoch 7/15 | step 200 | batch_mse=0.059701
+2026-01-09 19:55:47,229 | INFO | AE epoch 7/15 completed | epoch_mse=0.054758
+2026-01-09 19:55:55,951 | INFO | AE epoch 8/15 | step 200 | batch_mse=0.051069
+2026-01-09 19:56:07,400 | INFO | AE epoch 8/15 completed | epoch_mse=0.051088
+2026-01-09 19:56:16,263 | INFO | AE epoch 9/15 | step 200 | batch_mse=0.053186
+2026-01-09 19:56:27,766 | INFO | AE epoch 9/15 completed | epoch_mse=0.048531
+2026-01-09 19:56:36,898 | INFO | AE epoch 10/15 | step 200 | batch_mse=0.044526
+2026-01-09 19:56:48,517 | INFO | AE epoch 10/15 completed | epoch_mse=0.046616
+2026-01-09 19:56:57,360 | INFO | AE epoch 11/15 | step 200 | batch_mse=0.041474
+2026-01-09 19:57:08,849 | INFO | AE epoch 11/15 completed | epoch_mse=0.045152
+2026-01-09 19:57:17,600 | INFO | AE epoch 12/15 | step 200 | batch_mse=0.038365
+2026-01-09 19:57:29,090 | INFO | AE epoch 12/15 completed | epoch_mse=0.043569
+2026-01-09 19:57:37,754 | INFO | AE epoch 13/15 | step 200 | batch_mse=0.042121
+2026-01-09 19:57:49,247 | INFO | AE epoch 13/15 completed | epoch_mse=0.042487
+2026-01-09 19:57:58,090 | INFO | AE epoch 14/15 | step 200 | batch_mse=0.041621
+2026-01-09 19:58:09,556 | INFO | AE epoch 14/15 completed | epoch_mse=0.041707
+2026-01-09 19:58:18,368 | INFO | AE epoch 15/15 | step 200 | batch_mse=0.040662
+2026-01-09 19:58:29,884 | INFO | AE epoch 15/15 completed | epoch_mse=0.040912
+2026-01-09 19:58:29,885 | INFO | AE training finished | latent_dim=256 | time=305.9s | final_mse=0.040912
+2026-01-09 19:59:05,180 | INFO | Recon MSE | train=4.111848e-02 | test=4.195537e-02
+2026-01-09 19:59:16,529 | INFO | Saved recon grid: outputs/recon_latent256_seed1.png
+2026-01-09 19:59:34,381 | INFO | Extracted latents: Z.shape=(20000, 256), y.shape=(20000,)
+2026-01-09 19:59:50,717 | INFO | Extracted latents: Z.shape=(5000, 256), y.shape=(5000,)
+2026-01-09 19:59:55,428 | INFO | LogReg test accuracy=0.4146
+2026-01-09 19:59:55,428 | INFO | === RUN END | latent_dim=256 | seed=1 ===
+2026-01-09 19:59:55,431 | INFO | Updated results CSV with 14 rows.
+2026-01-09 19:59:55,431 | INFO | === RUN START | latent_dim=256 | seed=2 ===
+2026-01-09 19:59:55,432 | INFO | Seed set to 2
+2026-01-09 19:59:55,442 | INFO | Training AE | latent_dim=256 | epochs=15 | lr=0.001
+2026-01-09 20:00:04,545 | INFO | AE epoch 1/15 | step 200 | batch_mse=0.262644
+2026-01-09 20:00:16,125 | INFO | AE epoch 1/15 completed | epoch_mse=0.302652
+2026-01-09 20:00:25,008 | INFO | AE epoch 2/15 | step 200 | batch_mse=0.113795
+2026-01-09 20:00:36,489 | INFO | AE epoch 2/15 completed | epoch_mse=0.123909
+2026-01-09 20:00:45,266 | INFO | AE epoch 3/15 | step 200 | batch_mse=0.090559
+2026-01-09 20:00:56,774 | INFO | AE epoch 3/15 completed | epoch_mse=0.089504
+2026-01-09 20:01:05,646 | INFO | AE epoch 4/15 | step 200 | batch_mse=0.071103
+2026-01-09 20:01:17,181 | INFO | AE epoch 4/15 completed | epoch_mse=0.074523
+2026-01-09 20:01:26,028 | INFO | AE epoch 5/15 | step 200 | batch_mse=0.067332
+2026-01-09 20:01:37,543 | INFO | AE epoch 5/15 completed | epoch_mse=0.065120
+2026-01-09 20:01:46,367 | INFO | AE epoch 6/15 | step 200 | batch_mse=0.057589
+2026-01-09 20:01:57,883 | INFO | AE epoch 6/15 completed | epoch_mse=0.059401
+2026-01-09 20:02:06,754 | INFO | AE epoch 7/15 | step 200 | batch_mse=0.058685
+2026-01-09 20:02:18,298 | INFO | AE epoch 7/15 completed | epoch_mse=0.054745
+2026-01-09 20:02:27,167 | INFO | AE epoch 8/15 | step 200 | batch_mse=0.053411
+2026-01-09 20:02:38,739 | INFO | AE epoch 8/15 completed | epoch_mse=0.050675
+2026-01-09 20:02:47,565 | INFO | AE epoch 9/15 | step 200 | batch_mse=0.048188
+2026-01-09 20:02:59,017 | INFO | AE epoch 9/15 completed | epoch_mse=0.047687
+2026-01-09 20:03:07,803 | INFO | AE epoch 10/15 | step 200 | batch_mse=0.044938
+2026-01-09 20:03:19,360 | INFO | AE epoch 10/15 completed | epoch_mse=0.045483
+2026-01-09 20:03:28,322 | INFO | AE epoch 11/15 | step 200 | batch_mse=0.042370
+2026-01-09 20:03:39,913 | INFO | AE epoch 11/15 completed | epoch_mse=0.043757
+2026-01-09 20:03:48,743 | INFO | AE epoch 12/15 | step 200 | batch_mse=0.042382
+2026-01-09 20:04:00,216 | INFO | AE epoch 12/15 completed | epoch_mse=0.042582
+2026-01-09 20:04:09,306 | INFO | AE epoch 13/15 | step 200 | batch_mse=0.042680
+2026-01-09 20:04:20,775 | INFO | AE epoch 13/15 completed | epoch_mse=0.041650
+2026-01-09 20:04:29,473 | INFO | AE epoch 14/15 | step 200 | batch_mse=0.043577
+2026-01-09 20:04:40,951 | INFO | AE epoch 14/15 completed | epoch_mse=0.040999
+2026-01-09 20:04:49,706 | INFO | AE epoch 15/15 | step 200 | batch_mse=0.040248
+2026-01-09 20:05:01,208 | INFO | AE epoch 15/15 completed | epoch_mse=0.040380
+2026-01-09 20:05:01,209 | INFO | AE training finished | latent_dim=256 | time=305.8s | final_mse=0.040380
+2026-01-09 20:05:36,362 | INFO | Recon MSE | train=3.941279e-02 | test=4.026358e-02
+2026-01-09 20:05:52,711 | INFO | Saved recon grid: outputs/recon_latent256_seed2.png
+2026-01-09 20:06:10,462 | INFO | Extracted latents: Z.shape=(20000, 256), y.shape=(20000,)
+2026-01-09 20:06:26,783 | INFO | Extracted latents: Z.shape=(5000, 256), y.shape=(5000,)
+2026-01-09 20:06:31,244 | INFO | LogReg test accuracy=0.4136
+2026-01-09 20:06:31,244 | INFO | === RUN END | latent_dim=256 | seed=2 ===
+2026-01-09 20:06:31,247 | INFO | Updated results CSV with 15 rows.
+2026-01-09 20:06:31,247 | INFO | All experiments completed in 5843.2s
+2026-01-09 20:06:31,248 | INFO | Saved final results to: outputs/results.csv
+2026-01-09 20:06:31,425 | INFO | Saved plot: outputs/plot_accuracy_vs_latent.png
+2026-01-09 20:06:31,513 | INFO | Saved plot: outputs/plot_recon_mse_vs_latent.png
+2026-01-09 20:06:31,601 | INFO | Saved plot: outputs/plot_tradeoff_acc_vs_recon.png
+2026-01-09 20:06:31,602 | INFO | Saved aggregated results to: outputs/results_aggregated.csv
+2026-01-09 20:06:31,602 | INFO | Done.

@@ -9,11 +9,6 @@ Pipeline
 4) Repeat for multiple latent dimensions and multiple random seeds.
 5) Save ALL results to CSV; generate plots to compare latent dimensions.
 
-Notes (methodology aligned with your professor’s feedback)
-- Critical hyperparameter studied: latent_dim
-- Non-critical hyperparameters are fixed (AE architecture, optimizer, LR, epochs, batch size, etc.)
-- Statistical correctness: multiple seeds; report mean/std; plots with error bars.
-
 Requirements
 - python >=3.9
 - torch, torchvision, numpy, pandas, matplotlib, scikit-learn
